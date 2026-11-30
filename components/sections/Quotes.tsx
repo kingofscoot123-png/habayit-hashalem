@@ -10,14 +10,14 @@ type Quote = { punch: string; quote: string; name: string; group: string };
 function QuoteCard({ punch, quote, name, group }: Quote) {
   return (
     <figure className="card-glass quote-card quote-card--uniform quote-card--google quote-card--authored card-lift rounded-2xl border-t-4 border-[#82152B] bg-white/95 p-6 shadow-2xl shadow-[#82152B]/15 backdrop-blur-md md:p-8">
+      <figcaption className="quote-card__who quote-card__who--top">
+        <span className="quote-card__name">{name}</span>
+      </figcaption>
       <div className="quote-card__meta">
-        <span className="quote-card__google">{content.quotes.googleBadge}</span>
         <QuoteStars />
+        <span className="quote-card__google">{content.quotes.googleBadge}</span>
       </div>
       <p className="quote-card__group">{group}</p>
-      <figcaption className="quote-card__who quote-card__who--top">
-        <span className="quote-card__name">מאת {name}</span>
-      </figcaption>
       <p className="quote-card__punch">"{punch}"</p>
       <blockquote className="quote-card__text">{quote}</blockquote>
     </figure>
@@ -115,13 +115,13 @@ export function Quotes() {
                       key={`${group.title}-${item.name}-${item.punch}`}
                       className="card-glass quote-card quote-card--uniform quote-card--google quote-card--authored card-lift rounded-2xl border-t-4 border-[#82152B] bg-white/95 p-6 shadow-2xl shadow-[#82152B]/15 backdrop-blur-md md:p-8"
                     >
-                      <div className="quote-card__meta">
-                        <span className="quote-card__google">{content.quotes.googleBadge}</span>
-                        <QuoteStars />
-                      </div>
                       <figcaption className="quote-card__who quote-card__who--top">
-                        <span className="quote-card__name">מאת {item.name}</span>
+                        <span className="quote-card__name">{item.name}</span>
                       </figcaption>
+                      <div className="quote-card__meta">
+                        <QuoteStars />
+                        <span className="quote-card__google">{content.quotes.googleBadge}</span>
+                      </div>
                       <p className="quote-card__punch">"{item.punch}"</p>
                       <blockquote className="quote-card__text">{item.quote}</blockquote>
                     </figure>
