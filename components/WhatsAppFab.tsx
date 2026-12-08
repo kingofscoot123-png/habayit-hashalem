@@ -3,7 +3,7 @@ import { content } from "@/content";
 export function WhatsAppFab() {
   return (
     <a
-      className="floating-wa"
+      className="floating-wa relative"
       href={content.whatsappHref}
       target="_blank"
       rel="noopener noreferrer"

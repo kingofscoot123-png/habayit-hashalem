@@ -13,10 +13,12 @@ import { Posts } from "@/components/sections/Posts";
 import { Faq } from "@/components/sections/Faq";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { ScrollProgress } from "@/components/ScrollProgress";
 
 export default function Page() {
   return (
-    <main className="studio-main relative z-10 min-h-screen">
+    <main id="top" className="studio-main relative z-10 min-h-screen">
+      <ScrollProgress />
       <Nav />
       <Hero />
       <MeetMichael />
