@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { AccentLead } from "@/components/AccentLead";
 import { content } from "@/content";
 
+const POST_TONES = ["burgundy", "gold", "sage", "copper", "wine", "bronze"] as const;
+
 export function Posts() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -58,8 +60,12 @@ export function Posts() {
         className="posts-lux__grid posts-lux__track mx-auto max-w-5xl gap-4 md:grid md:grid-cols-2 lg:grid-cols-3"
         data-stagger
       >
-        {items.map((item) => (
-          <article key={item.title} className="posts-lux__card" data-reveal>
+        {items.map((item, i) => (
+          <article
+            key={item.title}
+            className={`posts-lux__card posts-lux__card--tone-${POST_TONES[i % POST_TONES.length]}`}
+            data-reveal
+          >
             <p className="posts-lux__eyebrow">טיפול רגשי</p>
             <h3 className="posts-lux__title">{item.title}</h3>
             <p className="posts-lux__body">{item.body}</p>

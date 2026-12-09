@@ -1,14 +1,51 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { AccentLead } from "@/components/AccentLead";
 import { content } from "@/content";
 
 /**
- * למה לבחור — static card grid (no sticky pin).
- * Pin/scrub stays only on "במה אני מטפל".
+ * למה לבחור — desktop grid; mobile horizontal snap carousel
+ * so steps read across (not a long vertical megillah).
  */
 export function Why() {
   const items = content.why.items;
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const onScroll = () => {
+      const cards = [...track.querySelectorAll<HTMLElement>(".why-grid-card")];
+      if (cards.length === 0) return;
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0;
+      let bestDist = Infinity;
+      cards.forEach((card, i) => {
+        const center = card.offsetLeft + card.offsetWidth / 2;
+        const dist = Math.abs(center - mid);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      });
+      setActive(best);
+    };
+
+    track.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => track.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const goTo = (i: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const card = track.querySelectorAll<HTMLElement>(".why-grid-card")[i];
+    if (!card) return;
+    card.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  };
 
   return (
     <section
@@ -27,9 +64,16 @@ export function Why() {
         </p>
       </div>
 
-      <div className="why-grid-cards mx-auto max-w-6xl" data-stagger>
+      <div
+        ref={trackRef}
+        className="why-grid-cards why-grid-track mx-auto max-w-6xl"
+        data-stagger
+      >
         {items.map((item, i) => (
-          <article key={item.title} className="why-grid-card card-glass rounded-2xl border-t-4 border-[#82152B] bg-white p-5 shadow-xl md:p-6">
+          <article
+            key={item.title}
+            className="why-grid-card card-glass rounded-2xl border-t-4 border-[#82152B] bg-white p-5 shadow-xl md:p-6"
+          >
             <span className="why-grid-card__n">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="why-grid-card__title">
               <span className="why-depth__emoji" aria-hidden="true">
@@ -39,6 +83,19 @@ export function Why() {
             </h3>
             <p className="why-grid-card__body">{item.body}</p>
           </article>
+        ))}
+      </div>
+
+      <div className="why-grid-dots md:hidden" role="tablist" aria-label="למה לבחור בקליניקה">
+        {items.map((item, i) => (
+          <button
+            key={item.title}
+            type="button"
+            className={`why-grid-dot ${active === i ? "is-on" : ""}`}
+            aria-label={`סיבה ${i + 1}`}
+            aria-selected={active === i}
+            onClick={() => goTo(i)}
+          />
         ))}
       </div>
     </section>
