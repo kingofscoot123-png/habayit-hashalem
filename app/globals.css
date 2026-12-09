@@ -11721,3 +11721,197 @@ body.studio-body,
     );
   }
 }
+
+/* =========================================================
+ * MOBILE LUX FIT — phone-tuned type, spacing, chrome
+ * ========================================================= */
+@media (max-width: 767px) {
+  html,
+  body,
+  body.studio-body {
+    overflow-x: hidden !important;
+    font-size: 16px !important;
+  }
+
+  body.studio-body p:not(.impact-bar__num):not(.impact-bar__title):not(.impact-bar__label):not(.impact-bar__pill),
+  body.studio-body li,
+  .text-body,
+  .text-lead,
+  .clinic-card p,
+  .quote-card p,
+  .quote-card__text,
+  .pain-card p,
+  .pain-card__copy p,
+  .why-depth p,
+  .why-card p,
+  .why-grid-card__body,
+  .method-card p:not(.method-block__label),
+  .methods-kit__teaser,
+  .methods-kit__detail-text,
+  .methods-kit__lead,
+  .faq-a,
+  .about-copy-soft,
+  .treat-pin p,
+  .treat-scroll__lead,
+  .posts-lux__card p,
+  .meet-michael p:not(.meet-michael__name) {
+    font-size: 1.02rem !important;
+    line-height: 1.65 !important;
+    font-weight: 500 !important;
+  }
+
+  body.studio-body .impact-bar p.impact-bar__num,
+  body.studio-body .impact-bar__num,
+  .impact-bar p.impact-bar__num,
+  .impact-bar__num {
+    font-size: clamp(2.1rem, 9vw, 2.75rem) !important;
+    font-weight: 900 !important;
+    line-height: 1.05 !important;
+    color: #e8c988 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  body.studio-body .impact-bar__title,
+  .impact-bar__title {
+    font-size: 1.2rem !important;
+    font-weight: 800 !important;
+    line-height: 1.3 !important;
+  }
+
+  body.studio-body .impact-bar__label,
+  .impact-bar__label {
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
+  }
+
+  h2,
+  .text-h2,
+  .section-title-rule,
+  .meet-michael__name,
+  .posts-lux__title {
+    font-size: clamp(1.45rem, 6.2vw, 1.7rem) !important;
+    line-height: 1.28 !important;
+    letter-spacing: 0.01em !important;
+  }
+
+  h3,
+  .pain-card__copy h3,
+  .why-grid-card__title,
+  .methods-kit__name,
+  .treat-scroll__title {
+    font-size: clamp(1.12rem, 4.6vw, 1.28rem) !important;
+    line-height: 1.35 !important;
+  }
+
+  .hs-hero--onphoto .hs-hero__btn--wa {
+    font-size: 0.98rem !important;
+    min-height: 2.7rem !important;
+  }
+
+  .hs-hero--onphoto .hs-hero__btn--tel {
+    font-size: 0.92rem !important;
+    min-height: 2.55rem !important;
+  }
+
+  .btn-burgundy {
+    font-size: 0.98rem !important;
+    min-height: 2.75rem !important;
+    padding-inline: 1.25rem !important;
+  }
+
+  .impact-bar__num {
+    font-size: clamp(2rem, 9vw, 2.6rem) !important;
+    font-weight: 900 !important;
+    line-height: 1.05 !important;
+    color: #e8c988 !important;
+  }
+
+  .impact-bar__title {
+    font-size: 1.2rem !important;
+    font-weight: 800 !important;
+  }
+
+  .impact-bar__label {
+    font-size: 0.95rem !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Keep WA + back-to-top from colliding (both on inline-start in RTL) */
+  .floating-wa {
+    left: max(0.85rem, env(safe-area-inset-left)) !important;
+    right: auto !important;
+    bottom: max(0.9rem, env(safe-area-inset-bottom)) !important;
+    width: 3.25rem !important;
+    height: 3.25rem !important;
+  }
+
+  .back-to-top {
+    inset-inline-end: auto !important;
+    inset-inline-start: max(0.95rem, env(safe-area-inset-left)) !important;
+    bottom: calc(4.85rem + env(safe-area-inset-bottom)) !important;
+    width: 2.55rem !important;
+    height: 2.55rem !important;
+  }
+
+  .has-cookie-bar .floating-wa {
+    bottom: calc(5.75rem + env(safe-area-inset-bottom)) !important;
+  }
+
+  .has-cookie-bar .back-to-top {
+    bottom: calc(9.5rem + env(safe-area-inset-bottom)) !important;
+  }
+
+  /* Hamburger bars must stay burgundy on cream nav */
+  .site-nav button[aria-label="Toggle menu"] .site-nav__bar {
+    background: #82152b !important;
+    opacity: 1 !important;
+    width: 1.45rem !important;
+    height: 2px !important;
+  }
+
+  .card-glass,
+  .content-shield,
+  .why-grid-card,
+  .methods-kit__card,
+  .posts-lux__card,
+  .quote-card,
+  .cert-tile__frame {
+    margin-inline: 0;
+  }
+
+  .why-grid-card,
+  .methods-kit__card {
+    padding: 1rem 1rem 1.1rem !important;
+  }
+
+  .cert-grid {
+    gap: 0.85rem !important;
+  }
+
+  .mishpacha-canvas {
+    padding-inline: 1.05rem !important;
+  }
+
+  /* Treat / methods readable without oversized titles */
+  .treat-scroll__title {
+    font-size: clamp(1.15rem, 4.8vw, 1.35rem) !important;
+  }
+
+  .methods-kit__name {
+    font-size: 1.08rem !important;
+  }
+
+  .methods-kit__teaser {
+    font-size: 0.98rem !important;
+    line-height: 1.6 !important;
+  }
+}
+/* Impact numbers must stay bold (not body paragraph weight) */
+body.studio-body .impact-bar p.impact-bar__num,
+body.studio-body .impact-bar__num,
+.impact-bar p.impact-bar__num,
+.impact-bar__num {
+  font-weight: 900 !important;
+  color: #e8c988 !important;
+}
