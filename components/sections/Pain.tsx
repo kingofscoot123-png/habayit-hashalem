@@ -21,8 +21,19 @@ export function Pain() {
 
     const fitStage = () => {
       if (!stage || cards.length === 0) return;
+      const desktop = window.matchMedia("(min-width: 768px)").matches;
       const tallest = cards.reduce((max, card) => Math.max(max, card.scrollHeight), 0);
-      if (tallest > 0) stage.style.minHeight = `${tallest}px`;
+      if (tallest <= 0) return;
+      // Keep the full card (title + body) inside the pinned desktop viewport.
+      const cap = desktop
+        ? Math.max(420, Math.round(window.innerHeight - 200))
+        : Number.POSITIVE_INFINITY;
+      stage.style.minHeight = `${Math.min(tallest, cap)}px`;
+      if (desktop) {
+        stage.style.maxHeight = `${cap}px`;
+      } else {
+        stage.style.maxHeight = "";
+      }
     };
     fitStage();
     window.addEventListener("resize", fitStage);

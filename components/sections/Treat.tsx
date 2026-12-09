@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AccentLead } from "@/components/AccentLead";
@@ -18,8 +19,8 @@ const TREAT_TAIL = 0.35;
 /**
  * במה אני מטפל — N cards on scroll (pin scrub).
  * Progress dots follow the visually active card; house build maps onto the same steps.
- * Numbers are tappable — they glide the same scrub timeline without fighting scroll.
- * Full copy opens for the card that was tapped — never the lagging scroll index.
+ * Numbers / prev-next glide the same scrub timeline without fighting scroll.
+ * Full copy opens in a viewport portal — never swallowed by the pin.
  */
 export function Treat() {
   const items = content.treat.items;
@@ -38,6 +39,7 @@ export function Treat() {
   const [houseStage, setHouseStage] = useState(0);
   const [detailOpen, setDetailOpen] = useState(false);
   const [detailIndex, setDetailIndex] = useState(0);
+  const [portalReady, setPortalReady] = useState(false);
   const { reduced } = useMotionPrefs();
   const current = items[detailIndex] ?? items[0];
 
@@ -177,6 +179,10 @@ export function Treat() {
   };
 
   useEffect(() => {
+    setPortalReady(true);
+  }, []);
+
+  useEffect(() => {
     detailOpenRef.current = detailOpen;
   }, [detailOpen]);
 
@@ -208,10 +214,9 @@ export function Treat() {
       if (!stageEl || cards.length === 0) return;
       const mobile = window.matchMedia("(max-width: 767px)").matches;
       const desktop = window.matchMedia("(min-width: 1024px)").matches;
-      // Mobile keeps the stacked pin. Desktop is side-by-side, so the card
-      // can use most of the viewport height without sitting under the fold.
+      // Desktop pin now includes the section title — leave room for it.
       const avail = desktop
-        ? Math.max(400, Math.round(window.innerHeight * 0.62))
+        ? Math.max(360, Math.round(window.innerHeight * 0.52))
         : Math.max(
             mobile ? 300 : 360,
             Math.round(window.innerHeight * (mobile ? 0.62 : 0.58)),
@@ -317,6 +322,57 @@ export function Treat() {
     };
   }, [reduced, items.length]);
 
+  const detailModal =
+    detailOpen && portalReady
+      ? createPortal(
+          <div
+            className="method-modal treat-detail-modal is-on"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="treat-detail-title"
+          >
+            <button
+              type="button"
+              className="method-modal__backdrop treat-detail-modal__backdrop"
+              aria-label={content.treat.detailClose}
+              onClick={closeDetail}
+            />
+            <div className="treat-detail-modal__panel method-modal__panel">
+              <button
+                ref={closeBtnRef}
+                type="button"
+                className="treat-detail-modal__close"
+                aria-label={content.treat.detailClose}
+                onClick={closeDetail}
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+
+              <p className="treat-detail-modal__eyebrow">
+                <span>{current.n}</span>
+                <span>{current.tag}</span>
+              </p>
+              <h3 id="treat-detail-title" className="treat-detail-modal__title">
+                {current.title}
+              </h3>
+
+              <div className="treat-detail-modal__blocks">
+                {flow.map((key) => (
+                  <section
+                    key={key}
+                    className={`treat-detail-modal__block treat-detail-modal__block--${key}`}
+                  >
+                    <h4>{content.treat.labels[key]}</h4>
+                    <p>{current[key]}</p>
+                  </section>
+                ))}
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )
+      : null;
+
   return (
     <section
       id="treat"
@@ -325,131 +381,114 @@ export function Treat() {
       aria-label={content.treat.title}
     >
       <div className="treat-scroll__inner">
-        <header className="treat-scroll__head">
-          <h2 className="section-title-rule text-h2 text-[#82152B]">
-            <AccentLead text={content.treat.title} />
-          </h2>
-          <span className="treat-scroll__rule" aria-hidden="true" />
-          <p className="treat-scroll__lead leading-relaxed">{content.treat.lead}</p>
-          <p className="treat-scroll__hint">{content.treat.scrollHint}</p>
-        </header>
-
         <div className="treat-scroll__pin">
-          <div className="treat-scroll__house treat-scroll__house--shared relative w-full text-center">
-            <div aria-hidden="true">
-              <TreatHouse stage={houseStage} />
+          <header className="treat-scroll__head">
+            <h2 className="section-title-rule text-h2 text-[#82152B]">
+              <AccentLead text={content.treat.title} />
+            </h2>
+            <span className="treat-scroll__rule" aria-hidden="true" />
+            <p className="treat-scroll__lead leading-relaxed">{content.treat.lead}</p>
+            <p className="treat-scroll__hint">{content.treat.scrollHint}</p>
+          </header>
+
+          <div className="treat-scroll__workspace">
+            <div className="treat-scroll__house treat-scroll__house--shared relative w-full text-center">
+              <div aria-hidden="true">
+                <TreatHouse stage={houseStage} />
+              </div>
+              <ol
+                className="treat-scroll__progress treat-scroll__progress--house"
+                role="tablist"
+                aria-label={content.treat.title}
+              >
+                {Array.from({ length: cardCount }, (_, pi) => (
+                  <li
+                    key={pi}
+                    className={pi === stage ? "is-on" : pi < stage ? "is-done" : ""}
+                    role="presentation"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      className="treat-scroll__progress-btn"
+                      aria-selected={pi === stage}
+                      aria-controls={`treat-card-${pi}`}
+                      aria-label={`${items[pi]?.n ?? String(pi + 1).padStart(2, "0")} — ${items[pi]?.title ?? ""}`}
+                      onClick={() => jumpTo(pi)}
+                    >
+                      {String(pi + 1).padStart(2, "0")}
+                    </button>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <ol
-              className="treat-scroll__progress treat-scroll__progress--house"
-              role="tablist"
-              aria-label={content.treat.title}
-            >
-              {Array.from({ length: cardCount }, (_, pi) => (
-                <li
-                  key={pi}
-                  className={pi === stage ? "is-on" : pi < stage ? "is-done" : ""}
-                  role="presentation"
+
+            <div className="treat-scroll__stage">
+              {items.map((item, i) => (
+                <article
+                  key={item.n}
+                  id={`treat-card-${i}`}
+                  data-treat-card
+                  data-treat-stage={i}
+                  className={`treat-scroll__card treat-scroll__card--compact treat-scroll__card--no-house border-[#C5A059]/40 ${i === stage ? "is-on" : ""}`}
+                  role="tabpanel"
+                  aria-hidden={i !== stage}
                 >
+                  <div className="treat-scroll__meta">
+                    <span className="treat-scroll__n">{item.n}</span>
+                    <span className="treat-scroll__tag">{item.tag}</span>
+                  </div>
+                  <h3 className="treat-scroll__title text-[#82152B]">{item.title}</h3>
+
                   <button
                     type="button"
-                    role="tab"
-                    className="treat-scroll__progress-btn"
-                    aria-selected={pi === stage}
-                    aria-controls={`treat-card-${pi}`}
-                    aria-label={`${items[pi]?.n ?? String(pi + 1).padStart(2, "0")} — ${items[pi]?.title ?? ""}`}
-                    onClick={() => jumpTo(pi)}
+                    className="treat-detail-cta treat-detail-cta--strong"
+                    onClick={() => openDetail(i)}
+                    aria-haspopup="dialog"
+                    aria-expanded={detailOpen && detailIndex === i}
                   >
-                    {String(pi + 1).padStart(2, "0")}
+                    <span className="treat-detail-cta__main">{content.treat.detailCta}</span>
+                    <span className="treat-detail-cta__sub">{content.treat.detailHint}</span>
                   </button>
-                </li>
+
+                  <div className="treat-scroll__preview" aria-hidden="true">
+                    <p className="treat-scroll__preview-label text-[#82152B]">{content.treat.labels.now}</p>
+                    <p className="treat-scroll__preview-text">{item.now}</p>
+                  </div>
+                </article>
               ))}
-            </ol>
+            </div>
           </div>
 
-          <div className="treat-scroll__stage">
-            {items.map((item, i) => (
-              <article
-                key={item.n}
-                id={`treat-card-${i}`}
-                data-treat-card
-                data-treat-stage={i}
-                className={`treat-scroll__card treat-scroll__card--compact treat-scroll__card--no-house border-[#C5A059]/40 ${i === stage ? "is-on" : ""}`}
-                role="tabpanel"
-                aria-hidden={i !== stage}
-              >
-                <div className="treat-scroll__meta">
-                  <span className="treat-scroll__n">{item.n}</span>
-                  <span className="treat-scroll__tag">{item.tag}</span>
-                </div>
-                <h3 className="treat-scroll__title text-[#82152B]">{item.title}</h3>
-
-                <button
-                  type="button"
-                  className="treat-detail-cta treat-detail-cta--strong"
-                  onClick={() => openDetail(i)}
-                  aria-haspopup="dialog"
-                  aria-expanded={detailOpen && detailIndex === i}
-                >
-                  <span className="treat-detail-cta__main">{content.treat.detailCta}</span>
-                  <span className="treat-detail-cta__sub">{content.treat.detailHint}</span>
-                </button>
-
-                <div className="treat-scroll__preview" aria-hidden="true">
-                  <p className="treat-scroll__preview-label text-[#82152B]">{content.treat.labels.now}</p>
-                  <p className="treat-scroll__preview-text">{item.now}</p>
-                </div>
-              </article>
-            ))}
+          <div className="treat-scroll__nav" role="group" aria-label={content.treat.title}>
+            <button
+              type="button"
+              className="treat-scroll__nav-btn"
+              onClick={() => jumpTo(stage - 1)}
+              disabled={stage <= 0 || detailOpen}
+              aria-label={content.treat.navPrev}
+            >
+              <span aria-hidden="true">→</span>
+              <span>{content.treat.navPrev}</span>
+            </button>
+            <p className="treat-scroll__nav-status" aria-live="polite">
+              {String(stage + 1).padStart(2, "0")} / {String(cardCount).padStart(2, "0")}
+            </p>
+            <button
+              type="button"
+              className="treat-scroll__nav-btn"
+              onClick={() => jumpTo(stage + 1)}
+              disabled={stage >= cardCount - 1 || detailOpen}
+              aria-label={content.treat.navNext}
+            >
+              <span>{content.treat.navNext}</span>
+              <span aria-hidden="true">←</span>
+            </button>
           </div>
         </div>
       </div>
 
-      {detailOpen ? (
-        <div
-          className="method-modal treat-detail-modal is-on"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="treat-detail-title"
-        >
-          <button
-            type="button"
-            className="method-modal__backdrop treat-detail-modal__backdrop"
-            aria-label={content.treat.detailClose}
-            onClick={closeDetail}
-          />
-          <div className="treat-detail-modal__panel method-modal__panel">
-            <button
-              ref={closeBtnRef}
-              type="button"
-              className="treat-detail-modal__close"
-              aria-label={content.treat.detailClose}
-              onClick={closeDetail}
-            >
-              <span aria-hidden="true">×</span>
-            </button>
-
-            <p className="treat-detail-modal__eyebrow">
-              <span>{current.n}</span>
-              <span>{current.tag}</span>
-            </p>
-            <h3 id="treat-detail-title" className="treat-detail-modal__title">
-              {current.title}
-            </h3>
-
-            <div className="treat-detail-modal__blocks">
-              {flow.map((key) => (
-                <section
-                  key={key}
-                  className={`treat-detail-modal__block treat-detail-modal__block--${key}`}
-                >
-                  <h4>{content.treat.labels[key]}</h4>
-                  <p>{current[key]}</p>
-                </section>
-              ))}
-            </div>
-          </div>
-        </div>
-      ) : null}
+      {detailModal}
     </section>
   );
 }

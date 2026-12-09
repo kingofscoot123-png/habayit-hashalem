@@ -100,19 +100,19 @@ export function Why() {
 
   return (
     <section id="why" ref={sectionRef} className="why-radar mishpacha-canvas overflow-visible px-5 py-12 sm:px-6 lg:px-16 lg:py-[100px]">
-      <div
-        className="card-glass content-shield mx-auto mb-8 max-w-3xl rounded-2xl border-t-4 border-[#82152B] bg-white/95 p-6 text-center shadow-2xl shadow-[#82152B]/15 backdrop-blur-md md:p-8"
-        data-reveal
-      >
-        <h2 className="section-title-rule text-h2">
-          <AccentLead text={content.why.title} />
-        </h2>
-        <p className="mt-3 text-caption text-ink-soft">
-          <span className="copy-accent font-semibold text-[#C5A059]">{content.why.core}</span>
-        </p>
-      </div>
-
       <div ref={pinRef} className="why-radar__pin">
+        <div
+          className="card-glass content-shield why-radar__head mx-auto mb-8 max-w-3xl rounded-2xl border-t-4 border-[#82152B] bg-white/95 p-6 text-center shadow-2xl shadow-[#82152B]/15 backdrop-blur-md md:p-8"
+          data-reveal
+        >
+          <h2 className="section-title-rule text-h2">
+            <AccentLead text={content.why.title} />
+          </h2>
+          <p className="mt-3 text-caption text-ink-soft">
+            <span className="copy-accent font-semibold text-[#C5A059]">{content.why.core}</span>
+          </p>
+        </div>
+
         <div className="why-radar__stage">
           <div className="why-compass bg-transparent" style={{ ["--why-rot" as string]: `${reduced ? 0 : angle}deg` }}>
             <svg className="why-compass__svg" viewBox="0 0 320 320" aria-hidden="true">
