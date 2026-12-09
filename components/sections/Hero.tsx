@@ -41,6 +41,7 @@ export function Hero() {
         </picture>
 
         <div className="hs-hero__glow" aria-hidden="true" />
+        <div className="hs-hero__soft-edge" aria-hidden="true" />
 
         <div className="hs-hero__copy">
           <div className="hs-hero__overlay animate-fade-up stagger-2">
