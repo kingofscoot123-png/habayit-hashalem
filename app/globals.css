@@ -11158,80 +11158,7 @@ body.studio-body,
   background: linear-gradient(90deg, transparent, var(--sage), var(--gold), var(--sage), transparent) !important;
 }
 
-/* --- 1) Hero — dark scrim + huge cream title (mobile base) --- */
-.hs-hero__glow {
-  background:
-    linear-gradient(180deg,
-      rgba(10, 6, 8, 0.82) 0%,
-      rgba(10, 6, 8, 0.55) 12%,
-      rgba(10, 6, 8, 0.18) 24%,
-      rgba(10, 6, 8, 0) 36%,
-      rgba(10, 6, 8, 0) 60%,
-      rgba(10, 6, 8, 0.28) 78%,
-      rgba(10, 6, 8, 0.62) 100%) !important;
-  animation: none !important;
-}
-
-body.studio-body .hs-hero__brand-word,
-.hs-hero__brand-word {
-  color: #faf6ef !important;
-  font-weight: 900 !important;
-  letter-spacing: 0.02em !important;
-  word-spacing: 0.16em !important;
-  text-shadow:
-    0 2px 20px rgba(0, 0, 0, 0.5),
-    0 1px 0 rgba(255, 250, 243, 0.15) !important;
-}
-
-body.studio-body .hs-hero__person-line,
-.hs-hero__person-line {
-  color: #e8c988 !important;
-  font-weight: 700 !important;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45) !important;
-}
-
-.hs-hero__heart {
-  color: #e8c988 !important;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
-}
-
-.hs-hero__heart-rule__line {
-  background: linear-gradient(90deg, transparent, rgba(232, 201, 136, 0.9), transparent) !important;
-}
-
-.hs-hero__house-mark,
-.hs-hero__house-mark--after-heart {
-  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 12px rgba(197, 160, 89, 0.4)) !important;
-}
-
-@media (max-width: 767px) {
-  body.studio-body .hs-hero__brand-word,
-  .hs-hero__brand-word {
-    font-size: clamp(1.85rem, 8.2vw, 2.35rem) !important;
-    font-weight: 900 !important;
-    line-height: 1.08 !important;
-  }
-
-  body.studio-body .hs-hero__person-line,
-  .hs-hero__person-line {
-    font-size: clamp(0.95rem, 3.6vw, 1.08rem) !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.06em !important;
-  }
-
-  .hs-hero--onphoto .hs-hero__cred-badge {
-    background: rgba(250, 246, 239, 0.16) !important;
-    border-color: rgba(232, 201, 136, 0.5) !important;
-    color: #faf6ef !important;
-    backdrop-filter: blur(6px);
-  }
-
-  .hs-hero--onphoto .hs-hero__address {
-    background: rgba(250, 246, 239, 0.94) !important;
-    color: #5c4638 !important;
-  }
-}
-
+/* --- 1) Hero — desktop-only dramatic scrim; mobile stays pre-upgrade --- */
 @media (min-width: 768px) {
   .hs-hero__glow {
     background:
@@ -11249,15 +11176,38 @@ body.studio-body .hs-hero__person-line,
 
   body.studio-body .hs-hero__brand-word,
   .hs-hero__brand-word {
+    color: #faf6ef !important;
     font-size: clamp(3.25rem, 6.4vw, 5.4rem) !important;
     font-weight: 900 !important;
     line-height: 1.02 !important;
+    letter-spacing: 0.02em !important;
+    word-spacing: 0.16em !important;
+    text-shadow:
+      0 2px 20px rgba(0, 0, 0, 0.5),
+      0 1px 0 rgba(255, 250, 243, 0.15) !important;
   }
 
   body.studio-body .hs-hero__person-line,
   .hs-hero__person-line {
+    color: #e8c988 !important;
     font-size: clamp(1.2rem, 1.9vw, 1.55rem) !important;
+    font-weight: 700 !important;
     letter-spacing: 0.09em !important;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  .hs-hero__heart {
+    color: #e8c988 !important;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+  }
+
+  .hs-hero__heart-rule__line {
+    background: linear-gradient(90deg, transparent, rgba(232, 201, 136, 0.9), transparent) !important;
+  }
+
+  .hs-hero__house-mark,
+  .hs-hero__house-mark--after-heart {
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 12px rgba(197, 160, 89, 0.4)) !important;
   }
 
   .hs-hero--onphoto .hs-hero__cred-badge {
@@ -11295,54 +11245,56 @@ body.studio-body .hs-hero__person-line,
   }
 }
 
-/* --- 2) Typography hierarchy — heavy titles vs body --- */
-h1, h2, h3,
-.text-h2,
-.section-title-rule,
-.section-welcome,
-.pain-card__copy h3,
-.treat-scroll__title,
-.why-grid-card__title,
-.posts-lux__title,
-.methods-kit .text-h2,
-.methods-kit__name,
-.meet-michael__name,
-.quote-card__punch,
-.faq-item summary,
-.assess__card h2 {
-  font-weight: 800 !important;
-  letter-spacing: 0.01em !important;
-}
+/* --- 2) Typography hierarchy — desktop only (phone keeps prior sizes) --- */
+@media (min-width: 768px) {
+  h1, h2, h3,
+  .text-h2,
+  .section-title-rule,
+  .section-welcome,
+  .pain-card__copy h3,
+  .treat-scroll__title,
+  .why-grid-card__title,
+  .posts-lux__title,
+  .methods-kit .text-h2,
+  .methods-kit__name,
+  .meet-michael__name,
+  .quote-card__punch,
+  .faq-item summary,
+  .assess__card h2 {
+    font-weight: 800 !important;
+    letter-spacing: 0.01em !important;
+  }
 
-h2,
-.text-h2,
-.section-title-rule {
-  font-size: clamp(1.85rem, 3.2vw, 2.65rem) !important;
-  line-height: 1.2 !important;
-}
+  h2,
+  .text-h2,
+  .section-title-rule {
+    font-size: clamp(1.85rem, 3.2vw, 2.65rem) !important;
+    line-height: 1.2 !important;
+  }
 
-h3,
-.pain-card__copy h3,
-.why-grid-card__title,
-.methods-kit__name,
-.posts-lux__title,
-.treat-scroll__title {
-  font-size: clamp(1.25rem, 2vw, 1.55rem) !important;
-  line-height: 1.3 !important;
-}
+  h3,
+  .pain-card__copy h3,
+  .why-grid-card__title,
+  .methods-kit__name,
+  .posts-lux__title,
+  .treat-scroll__title {
+    font-size: clamp(1.25rem, 2vw, 1.55rem) !important;
+    line-height: 1.3 !important;
+  }
 
-.text-body,
-.text-lead,
-.text-ink,
-.pain-card__copy p,
-.why-grid-card__body,
-.methods-kit__teaser,
-.methods-kit__detail-text,
-.quote-card p,
-.posts-lux__card p {
-  font-weight: 450 !important;
-  font-size: clamp(1rem, 1.15vw, 1.08rem) !important;
-  line-height: 1.7 !important;
+  .text-body,
+  .text-lead,
+  .text-ink,
+  .pain-card__copy p,
+  .why-grid-card__body,
+  .methods-kit__teaser,
+  .methods-kit__detail-text,
+  .quote-card p,
+  .posts-lux__card p {
+    font-weight: 450 !important;
+    font-size: clamp(1rem, 1.15vw, 1.08rem) !important;
+    line-height: 1.7 !important;
+  }
 }
 
 /* --- 4) GSAP owns reveal — kill competing CSS rise --- */
@@ -11517,5 +11469,130 @@ h3,
   .btn-burgundy:hover,
   .hs-hero__btn--wa:hover {
     transform: none !important;
+  }
+}
+
+/* =========================================================
+ * MOBILE RESTORE — phone Hero + type back to pre-bold-lux
+ * Desktop bold lux above stays untouched.
+ * ========================================================= */
+@media (max-width: 767px) {
+  .hs-hero__glow {
+    background:
+      linear-gradient(180deg,
+        rgba(250, 245, 239, 0.82) 0%,
+        rgba(250, 245, 239, 0.48) 10%,
+        rgba(250, 245, 239, 0.14) 20%,
+        rgba(250, 245, 239, 0) 30%,
+        rgba(250, 245, 239, 0) 60%,
+        rgba(250, 245, 239, 0.14) 72%,
+        rgba(250, 245, 239, 0.4) 88%,
+        rgba(250, 245, 239, 0.58) 100%) !important;
+    animation: none !important;
+  }
+
+  body.studio-body .hs-hero__brand-word,
+  .hs-hero__brand-word {
+    color: #82152b !important;
+    font-size: clamp(1.45rem, 6vw, 1.75rem) !important;
+    font-weight: 800 !important;
+    line-height: 1.05 !important;
+    letter-spacing: 0.015em !important;
+    word-spacing: 0.18em !important;
+    text-shadow:
+      0 0 1px rgba(255, 252, 247, 1),
+      0 1px 0 rgba(255, 252, 247, 0.98),
+      0 0 14px rgba(255, 252, 247, 0.95),
+      0 0 28px rgba(250, 245, 239, 0.88),
+      0 2px 10px rgba(26, 15, 18, 0.22) !important;
+  }
+
+  body.studio-body .hs-hero__person-line,
+  .hs-hero__person-line {
+    color: #8a6524 !important;
+    font-size: 0.82rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.07em !important;
+    text-shadow:
+      0 0 1px rgba(255, 252, 247, 1),
+      0 1px 0 rgba(255, 252, 247, 0.98),
+      0 0 10px rgba(255, 252, 247, 0.95),
+      0 0 20px rgba(250, 245, 239, 0.9),
+      0 1px 2px rgba(26, 15, 18, 0.45),
+      0 2px 8px rgba(26, 15, 18, 0.35) !important;
+  }
+
+  .hs-hero__heart {
+    color: #82152b !important;
+    filter: none !important;
+  }
+
+  .hs-hero__heart-rule__line {
+    background: linear-gradient(90deg, transparent, rgba(130, 21, 43, 0.55), transparent) !important;
+  }
+
+  .hs-hero__house-mark,
+  .hs-hero__house-mark--after-heart {
+    filter: drop-shadow(0 6px 12px rgba(130, 21, 43, 0.12)) !important;
+  }
+
+  .hs-hero--onphoto .hs-hero__cred-badge {
+    font-size: 0.74rem !important;
+    padding: 0.32rem 0.72rem !important;
+    border-color: rgba(197, 160, 89, 0.55) !important;
+    background: rgba(255, 252, 247, 0.96) !important;
+    color: #6e5846 !important;
+    backdrop-filter: none !important;
+  }
+
+  .hs-hero--onphoto .hs-hero__address {
+    background: rgba(255, 252, 247, 0.96) !important;
+    color: #5c4638 !important;
+  }
+
+  /* Undo bold-lux title inflation sitewide on phone */
+  h2,
+  .text-h2,
+  .section-title-rule {
+    font-size: revert !important;
+    line-height: revert !important;
+    font-weight: 800 !important;
+  }
+
+  h3,
+  .pain-card__copy h3,
+  .why-grid-card__title,
+  .methods-kit__name,
+  .posts-lux__title,
+  .treat-scroll__title {
+    font-size: revert !important;
+    line-height: revert !important;
+  }
+
+  .text-body,
+  .text-lead,
+  .text-ink,
+  .pain-card__copy p,
+  .why-grid-card__body,
+  .methods-kit__teaser,
+  .methods-kit__detail-text,
+  .quote-card p,
+  .posts-lux__card p {
+    font-size: revert !important;
+    font-weight: revert !important;
+    line-height: revert !important;
+  }
+
+  .btn-burgundy,
+  .hs-hero__btn--wa,
+  .site-nav a.rounded-full.bg-burgundy {
+    min-height: revert !important;
+    padding-inline: revert !important;
+    font-size: revert !important;
+  }
+
+  .impact-bar__num {
+    font-size: clamp(1.75rem, 4vw, 2.25rem) !important;
+    font-weight: 800 !important;
   }
 }
