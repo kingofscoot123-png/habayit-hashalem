@@ -8,9 +8,11 @@ import { Credentials } from "@/components/sections/Credentials";
 import { Why } from "@/components/sections/Why";
 import { ImpactStats } from "@/components/sections/ImpactStats";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
+import { BackToTop } from "@/components/BackToTop";
 import { Quotes } from "@/components/sections/Quotes";
 import { Posts } from "@/components/sections/Posts";
 import { Faq } from "@/components/sections/Faq";
+import { AssessmentWidget } from "@/components/sections/AssessmentWidget";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { ScrollProgress } from "@/components/ScrollProgress";
@@ -31,9 +33,11 @@ export default function Page() {
       <ImpactStats />
       <Quotes />
       <Posts />
+      <AssessmentWidget />
       <Faq />
       <Footer />
       <WhatsAppFab />
+      <BackToTop />
     </main>
   );
 }

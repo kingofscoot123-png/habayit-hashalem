@@ -7,6 +7,7 @@ import { content } from "@/content";
 export function AssessmentWidget() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<string[]>([]);
+  const [phone, setPhone] = useState("");
   const questions = content.assessment.questions;
   const done = step >= questions.length;
   const q = questions[step];
@@ -21,10 +22,16 @@ export function AssessmentWidget() {
   const reset = () => {
     setStep(0);
     setAnswers([]);
+    setPhone("");
   };
 
-  const waText = `${content.assessment.waIntro} ${answers.map((a, i) => `${questions[i].q}: ${a}`).join(". ")}`;
+  const waText = `${content.assessment.waIntro}${phone ? ` טלפון: ${phone}.` : ""} ${answers
+    .map((a, i) => `${questions[i].q}: ${a}`)
+    .join(". ")}`;
   const waHref = `https://wa.me/972543534973?text=${encodeURIComponent(waText)}`;
+  const telHref = phone.trim()
+    ? `tel:${phone.replace(/[^\d+]/g, "")}`
+    : content.phoneHref;
 
   return (
     <section id="assessment" className="assess px-5 py-14 sm:px-6 lg:px-16 lg:py-20">
@@ -51,9 +58,26 @@ export function AssessmentWidget() {
         ) : (
           <div className="assess__done">
             <p className="assess__result">{content.assessment.result}</p>
-            <a href={waHref} target="_blank" rel="noopener noreferrer" className="assess__wa cta-mint">
-              {content.assessment.cta}
-            </a>
+            <label className="assess__phone">
+              <span>{content.close.fields.phone}</span>
+              <input
+                type="tel"
+                name="phone"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="054-000-0000"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+              />
+            </label>
+            <div className="assess__actions">
+              <a href={waHref} target="_blank" rel="noopener noreferrer" className="assess__wa cta-mint">
+                {content.assessment.cta}
+              </a>
+              <a href={telHref} className="assess__tel">
+                להתקשר{phone.trim() ? "" : `: ${content.phoneDisplay}`}
+              </a>
+            </div>
             <button type="button" className="assess__again" onClick={reset}>
               {content.assessment.again}
             </button>

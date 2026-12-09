@@ -13,8 +13,9 @@ function useCountUp(target: number, run: boolean) {
     const start = performance.now();
     let raf = 0;
     const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / 900);
-      setN(Math.round(p * target));
+      const p = Math.min(1, (now - start) / 1100);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setN(Math.round(eased * target));
       if (p < 1) raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -34,7 +35,7 @@ export function ImpactStats() {
       ([entry]) => {
         if (entry.isIntersecting) setRun(true);
       },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.2, rootMargin: "0px 0px -8% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -48,7 +49,7 @@ export function ImpactStats() {
 
   return (
     <section
-      className="impact-bar mx-5 my-8 rounded-2xl border border-[#C5A059]/35 bg-[#6E5846] p-8 text-white shadow-2xl sm:mx-6 lg:mx-16"
+      className="impact-bar impact-bar--burgundy mx-5 my-8 rounded-2xl border border-[#C5A059]/40 p-8 text-white shadow-2xl sm:mx-6 lg:mx-16"
       aria-label={content.impact.title}
     >
       <div ref={ref} className="impact-bar__inner mx-auto max-w-5xl">
@@ -57,15 +58,35 @@ export function ImpactStats() {
         </div>
         <p className="impact-bar__title">{content.impact.title}</p>
         <div className="impact-bar__grid">
-          {items.map((item, i) => (
-            <div key={item.label} className="impact-bar__cell">
-              <p className="impact-bar__num">
-                {counts[i]}
-                {item.suffix}
-              </p>
-              <p className="impact-bar__label">{item.label}</p>
-            </div>
-          ))}
+          {items.map((item, i) => {
+            const isSatisfaction = item.suffix === "%";
+            const inner = (
+              <>
+                <p className="impact-bar__num">
+                  {counts[i]}
+                  {item.suffix}
+                </p>
+                <p className="impact-bar__label">{item.label}</p>
+              </>
+            );
+            return (
+              <div key={item.label} className="impact-bar__cell">
+                {isSatisfaction ? (
+                  <a
+                    href={content.mapsHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="impact-bar__link"
+                    aria-label={`${item.label} — ביקורות בגוגל`}
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  inner
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

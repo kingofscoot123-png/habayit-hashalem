@@ -15,7 +15,14 @@ function QuoteCard({ punch, quote, name, group }: Quote) {
       </figcaption>
       <div className="quote-card__meta">
         <QuoteStars />
-        <span className="quote-card__google">{content.quotes.googleBadge}</span>
+        <a
+          href={content.mapsHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="quote-card__google"
+        >
+          {content.quotes.googleBadge}
+        </a>
       </div>
       <p className="quote-card__group">{group}</p>
       <p className="quote-card__punch">"{punch}"</p>
@@ -120,7 +127,14 @@ export function Quotes() {
                       </figcaption>
                       <div className="quote-card__meta">
                         <QuoteStars />
-                        <span className="quote-card__google">{content.quotes.googleBadge}</span>
+                        <a
+          href={content.mapsHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="quote-card__google"
+        >
+          {content.quotes.googleBadge}
+        </a>
                       </div>
                       <p className="quote-card__punch">"{item.punch}"</p>
                       <blockquote className="quote-card__text">{item.quote}</blockquote>

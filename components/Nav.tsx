@@ -39,18 +39,18 @@ export function Nav() {
   return (
     <>
       <nav
-        className={`site-nav fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          scrolled ? "site-nav--scrolled bg-brand-cream/90 shadow-sm backdrop-blur-md" : "bg-transparent"
+        className={`site-nav site-nav--solid fixed inset-x-0 top-0 z-50 transition-shadow duration-300 ${
+          scrolled ? "site-nav--scrolled" : ""
         }`}
       >
-        <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-20 md:px-6 lg:px-8">
+        <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:h-[4.75rem] md:px-6 lg:px-8">
           <a
             href="#top"
-            className="relative z-10 flex min-w-0 items-center md:absolute md:left-1/2 md:-translate-x-1/2"
+            className="relative z-10 flex min-w-0 shrink-0 items-center md:absolute md:left-1/2 md:-translate-x-1/2 md:px-3"
             aria-label={content.brand}
             onClick={closeMenu}
           >
-            <Logo className="scale-90 md:scale-100" />
+            <Logo className="scale-95 md:scale-105" />
           </a>
 
           <div className="hidden items-center gap-8 md:flex">
