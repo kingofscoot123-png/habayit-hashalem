@@ -6,14 +6,11 @@ import { content } from "@/content";
 const TRUST_MARKS = ["TAT", "TFT", "NLP", "Access Bars"] as const;
 
 /**
- * Hero — blue-reference cohesive stack on the family photo:
- * house → brand → person → headline → frosted veil
- * (capsule → heart → service → CTAs).
- * Soft veil keeps therapy copy readable; faces stay above it.
+ * Hero — full-bleed family plate with a compact RTL copy stack:
+ * brand → person → service capsule → heart → house → CTAs → trust.
+ * One service line only (the burgundy capsule) — no duplicate under the heart.
  */
 export function Hero() {
-  const headline = content.hero.titleLines.join(" ");
-
   return (
     <header id="top" dir="rtl" className="hs-hero hs-hero--onphoto hs-hero--blue-ref">
       <div className="hs-hero__stage">
@@ -48,12 +45,9 @@ export function Hero() {
         <div className="hs-hero__copy">
           <div className="hs-hero__overlay animate-fade-up stagger-2">
             <div className="hs-hero__overlay-top">
-              <HeroHouseMark className="hs-hero__house-mark" />
-              <p className="hs-hero__brand-word">{content.hero.brand}</p>
+              <h1 className="hs-hero__brand-word">{content.hero.brand}</h1>
               <p className="hs-hero__person-line">{content.person}</p>
             </div>
-
-            <h1 className="hs-hero__headline">{headline}</h1>
 
             <div className="hs-hero__midstack">
               <p className="hs-hero__capsule">{content.hero.serviceBadge}</p>
@@ -71,11 +65,7 @@ export function Hero() {
                 <span className="hs-hero__heart-rule__line" />
               </div>
 
-              <div className="hs-hero__service-block">
-                <p className="hs-hero__service-line">{content.hero.serviceLine}</p>
-                <p className="hs-hero__service-sub">{content.hero.serviceSub}</p>
-              </div>
-              <p className="hs-hero__clinic-line">{content.hero.subtitle}</p>
+              <HeroHouseMark className="hs-hero__house-mark hs-hero__house-mark--after-heart" />
 
               <div className="hs-hero__actions">
                 <a

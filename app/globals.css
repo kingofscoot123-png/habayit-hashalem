@@ -5,6 +5,7 @@
 :root {
   --brand-cream: #FAF3EA;
   --brand-light: #F5EBE0;
+  --brand-beige: #EDE4D6;
   --brand-dark: #82152B;
   --brand-green: #9E1B32;
   --burgundy: #82152B;
@@ -13,14 +14,17 @@
   --burgundy-soft: rgba(130, 21, 43, 0.2);
   --gold: #C5A059;
   --champagne: #D4B483;
-  --espresso: #1F1714;
+  --espresso: #1A1512;
   --stone: #6E5846;
   --bronze: #B38038;
   --olive: #4A5D4E;
+  --ink-black: #14110F;
+  --lux-brown: #5C4638;
+  --lux-beige: #F3EADF;
   --surface: var(--brand-cream);
   --surface-deep: var(--brand-light);
-  --ink: #18181B;
-  --ink-soft: #18181B;
+  --ink: var(--ink-black);
+  --ink-soft: var(--lux-brown);
   --ink-inv: var(--brand-cream);
   --accent: var(--burgundy);
   --accent-soft: var(--gold);
@@ -33,22 +37,22 @@
   --studio: var(--brand-cream);
   --studio-deep: var(--brand-light);
   --studio-ink: var(--brand-dark);
-  --studio-soft: #3F3F46;
+  --studio-soft: var(--lux-brown);
   --card: #ffffff;
-  --line: var(--burgundy-soft);
+  --line: rgba(197, 160, 89, 0.35);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
   --ride: 0;
   --hs-bg: var(--brand-cream);
   --hs-surface: #ffffff;
   --hs-ink: var(--brand-dark);
-  --hs-muted: #18181B;
+  --hs-muted: var(--lux-brown);
   --hs-olive: #4A5D4E;
   --hs-gold: var(--gold);
   --hs-mint: var(--burgundy);
   --hs-mint-deep: var(--burgundy-bright);
   --hs-line: #E4DDD4;
-  --dot-mint: rgba(130, 21, 43, 0.06);
+  --dot-mint: rgba(197, 160, 89, 0.1);
   --ease-palomar: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -3460,14 +3464,15 @@ a.clinic-address {
 
   .pain-card__copy h3 {
     font-size: clamp(1.55rem, 2.3vw, 1.85rem);
+    color: #5c4638 !important;
   }
 
   .pain-card__copy p {
     margin-top: 0.45rem;
     font-size: 1.18rem;
-    font-weight: 600;
+    font-weight: 650;
     line-height: 1.65;
-    color: #3f2f28;
+    color: #1a1512 !important;
   }
 }
 
@@ -4176,15 +4181,15 @@ body.studio-body .hs-hero__clinic-line,
 
 @media (min-width: 768px) {
   /*
-   * Desktop hero: full-width landscape frame (not a tall pillar).
-   * No aspect-ratio + max-height combo — that shrinks width on ultrawide.
+   * Desktop hero: true full-viewport plate. No height cap that leaves
+   * the next section peeking under the fold.
    */
   .hs-hero--onphoto {
     width: 100% !important;
     max-width: none !important;
-    min-height: min(100svh, 820px) !important;
-    height: min(100svh, 820px) !important;
-    max-height: min(100svh, 820px) !important;
+    min-height: 100svh !important;
+    height: 100svh !important;
+    max-height: 100svh !important;
     aspect-ratio: auto !important;
     overflow: hidden;
   }
@@ -4192,7 +4197,7 @@ body.studio-body .hs-hero__clinic-line,
   .hs-hero__stage {
     width: 100% !important;
     max-width: none !important;
-    min-height: 100%;
+    min-height: 100svh;
     height: 100%;
     max-height: none;
     aspect-ratio: auto;
@@ -4208,93 +4213,89 @@ body.studio-body .hs-hero__clinic-line,
 
   .hs-hero__plate-img {
     object-fit: cover !important;
-    /* Slightly wider framing so faces aren't oversized / badges aren't crushed */
-    object-position: 38% 36% !important;
-    transform: scale(1.02);
-    transform-origin: 35% 40%;
+    /* Raise crop slightly — faces clear, less knee at the bottom edge */
+    object-position: 36% 28% !important;
+    transform: none;
   }
 
   .hs-hero__glow {
     background:
-      radial-gradient(ellipse 58% 82% at 90% 48%, rgba(250, 245, 239, 0.96) 0%, rgba(250, 245, 239, 0.62) 38%, rgba(250, 245, 239, 0) 70%),
+      radial-gradient(ellipse 56% 78% at 92% 46%, rgba(250, 245, 239, 0.97) 0%, rgba(250, 245, 239, 0.68) 36%, rgba(250, 245, 239, 0) 70%),
       linear-gradient(90deg,
-        rgba(250, 245, 239, 0.04) 0%,
-        rgba(250, 245, 239, 0) 20%,
-        rgba(250, 245, 239, 0.14) 48%,
-        rgba(250, 245, 239, 0.52) 66%,
-        rgba(250, 245, 239, 0.9) 82%,
-        rgba(250, 245, 239, 0.97) 100%);
+        rgba(250, 245, 239, 0.05) 0%,
+        rgba(250, 245, 239, 0) 18%,
+        rgba(250, 245, 239, 0.16) 50%,
+        rgba(250, 245, 239, 0.58) 68%,
+        rgba(250, 245, 239, 0.92) 84%,
+        rgba(250, 245, 239, 0.98) 100%);
   }
 
   .hs-hero__copy {
-    width: min(100%, 42rem);
+    width: min(100%, 46rem);
     align-self: center;
     padding:
-      clamp(5.75rem, 11vh, 7rem)
-      clamp(1.75rem, 4vw, 3.5rem)
-      clamp(1.15rem, 2.5vh, 1.75rem);
+      clamp(5.5rem, 10vh, 6.75rem)
+      clamp(2rem, 4.5vw, 3.75rem)
+      clamp(1.5rem, 3.5vh, 2.25rem);
   }
 
   .hs-hero__overlay {
-    gap: 0.45rem;
-    max-width: 36rem;
+    gap: 0.7rem;
+    max-width: 40rem;
+    width: 100%;
     justify-content: center;
   }
 
   .hs-hero__overlay-top {
-    gap: 0.15rem;
+    gap: 0.25rem;
   }
 
-  /* House mark sits under the fixed nav on desktop — hide it here, keep on phone */
-  .hs-hero__house-mark {
-    display: none;
+  .hs-hero__house-mark,
+  .hs-hero__house-mark--after-heart {
+    display: block;
+    width: clamp(2.6rem, 3.4vw, 3.15rem);
+    margin-inline: auto;
+    margin-block: 0.15rem 0.25rem;
   }
 
   body.studio-body .hs-hero__brand-word,
   .hs-hero__brand-word {
-    font-size: clamp(2.05rem, 3.4vw, 2.85rem);
-  }
-
-  body.studio-body .hs-hero__headline,
-  .hs-hero__headline {
-    margin-top: 0.15rem;
-    font-size: clamp(1.18rem, 1.9vw, 1.48rem);
+    font-size: clamp(2.2rem, 3.6vw, 3.05rem);
   }
 
   .hs-hero__midstack {
-    gap: 0.45rem;
-    margin-top: 0.15rem;
+    gap: 0.65rem;
+    margin-top: 0.35rem;
+    width: min(100%, 34rem);
+    margin-inline: auto;
   }
 
   .hs-hero__capsule {
-    padding: 0.45rem 1rem;
-    font-size: 0.92rem;
+    padding: 0.55rem 1.25rem;
+    font-size: 0.98rem;
   }
 
   .hs-hero__heart-rule {
-    margin-block: 0.1rem;
+    margin-block: 0.15rem;
   }
 
-  .hs-hero__service-block {
-    gap: 0.15rem;
-  }
-
-  .hs-hero__clinic-line {
-    display: none;
+  .hs-hero__service-block,
+  .hs-hero__clinic-line,
+  .hs-hero__headline {
+    display: none !important;
   }
 
   .hs-hero--onphoto .hs-hero__actions {
-    gap: 0.5rem;
-    margin-top: 0.15rem;
+    gap: 0.55rem;
+    margin-top: 0.2rem;
   }
 
   .hs-hero--onphoto .hs-hero__btn {
-    min-height: 2.65rem;
-    padding-block: 0.55rem;
-    font-size: 0.95rem;
+    min-height: 2.75rem;
+    padding-block: 0.6rem;
+    font-size: 0.98rem;
   }
 
-  /* Keep trust row visible and unclipped on desktop */
   .hs-hero--onphoto .hs-hero__trust,
   .hs-hero--onphoto .hs-hero__badges,
   .hs-hero--onphoto .hs-hero__address,
@@ -4303,54 +4304,58 @@ body.studio-body .hs-hero__clinic-line,
   }
 
   .hs-hero--onphoto .hs-hero__trust {
-    margin-top: 0.35rem;
-    gap: 0.45rem;
+    margin-top: 0.65rem;
+    gap: 0.55rem;
     flex-wrap: wrap;
     justify-content: center;
+    padding-bottom: 0.35rem;
   }
 
   .hs-hero--onphoto .hs-hero__badges {
-    gap: 0.35rem;
+    gap: 0.4rem;
   }
 
   .hs-hero--onphoto .hs-hero__cred-badge {
-    font-size: 0.72rem;
-    padding: 0.28rem 0.65rem;
+    font-size: 0.74rem;
+    padding: 0.32rem 0.72rem;
     border-color: rgba(197, 160, 89, 0.55);
-    background: rgba(255, 252, 247, 0.94);
+    background: rgba(255, 252, 247, 0.96);
     color: #6e5846;
   }
 
   .hs-hero--onphoto .hs-hero__address {
-    font-size: 0.82rem;
-    padding: 0.35rem 0.85rem;
+    font-size: 0.86rem;
+    padding: 0.4rem 0.9rem;
   }
 }
 
 @media (min-width: 768px) and (max-width: 1100px) {
   .hs-hero__copy {
-    width: min(100%, 38rem);
+    width: min(100%, 40rem);
     padding-inline: 1.5rem;
   }
 
   body.studio-body .hs-hero__brand-word,
   .hs-hero__brand-word {
-    font-size: clamp(2.05rem, 3.6vw, 2.75rem);
+    font-size: clamp(2.05rem, 3.4vw, 2.7rem);
   }
 
-  body.studio-body .hs-hero__headline,
-  .hs-hero__headline {
-    font-size: clamp(1.18rem, 2.1vw, 1.45rem);
+  .hs-hero__midstack {
+    width: min(100%, 30rem);
   }
 }
 
 @media (min-width: 1100px) {
   .hs-hero__copy {
-    width: min(100%, 48rem);
+    width: min(100%, 50rem);
   }
 
   .hs-hero__overlay {
-    max-width: 40rem;
+    max-width: 44rem;
+  }
+
+  .hs-hero__midstack {
+    width: min(100%, 36rem);
   }
 }
 
@@ -10604,12 +10609,175 @@ section[id] {
   font-weight: 800;
 }
 
+.pain-card__copy h3 {
+  color: #5c4638 !important;
+}
+
 .pain-card__copy p {
-  color: #3f2f28;
-  font-weight: 600;
+  color: #1a1512 !important;
+  font-weight: 650;
 }
 
 .treat-scroll__preview-text {
-  color: #3f2f28 !important;
-  font-weight: 600 !important;
+  color: #1a1512 !important;
+  font-weight: 650 !important;
+}
+
+.treat-scroll__preview-label {
+  color: #b38038 !important;
+}
+
+.treat-scroll__title {
+  color: #5c4638 !important;
+}
+
+.treat-scroll__head {
+  border-color: rgba(197, 160, 89, 0.45);
+  background:
+    linear-gradient(180deg, #fffdf8 0%, #ffffff 100%);
+}
+
+.mishpacha-canvas {
+  background-color: transparent;
+}
+
+body.studio-body,
+.studio-body {
+  background-color: var(--lux-beige);
+  color: var(--ink-black);
+}
+
+.text-body,
+.text-lead,
+.text-ink {
+  color: var(--lux-brown) !important;
+}
+
+.section-title-rule {
+  color: #82152b;
+}
+
+.section-welcome,
+.copy-accent {
+  color: #b38038 !important;
+}
+
+.btn-burgundy,
+.hs-hero__btn--wa,
+.site-nav a.rounded-full.bg-burgundy {
+  box-shadow:
+    0 12px 24px -14px rgba(130, 21, 43, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.card-glass,
+.content-shield,
+.quote-card,
+.posts-lux__card,
+.methods-kit__card,
+.pain-card,
+.why-depth {
+  transition:
+    transform 0.45s var(--ease-palomar),
+    box-shadow 0.45s var(--ease-palomar),
+    border-color 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-glass:hover,
+  .content-shield:hover,
+  .quote-card:hover,
+  .posts-lux__card:hover,
+  .methods-kit__card:hover,
+  .pain-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(197, 160, 89, 0.55);
+    box-shadow:
+      0 26px 48px -22px rgba(92, 70, 56, 0.28),
+      0 0 0 1px rgba(197, 160, 89, 0.18);
+  }
+
+  .hs-hero__btn:hover,
+  .treat-scroll__nav-btn:hover:not(:disabled),
+  .why-radar__pick:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes lux-glow-breathe {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 768px) {
+  .hs-hero__glow {
+    animation: lux-glow-breathe 7s ease-in-out infinite;
+  }
+}
+
+@keyframes lux-soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-reveal] {
+  animation: lux-soft-rise 0.7s var(--ease-palomar) both;
+}
+
+.cred-group__title,
+.about-badge,
+.methods-kit__eyebrow,
+.posts-lux__eyebrow,
+.meet-michael__eyebrow {
+  color: #b38038 !important;
+}
+
+.quote-card__name,
+.quote-card--authored .quote-card__name {
+  color: #5c4638 !important;
+  background: rgba(197, 160, 89, 0.14) !important;
+}
+
+.nav-bar a,
+.site-nav a.text-base {
+  color: #5c4638 !important;
+}
+
+.logo-sub {
+  color: #c5a059 !important;
+}
+
+.hs-hero__person-line {
+  color: #b38038 !important;
+}
+
+.hs-hero__cred-badge {
+  color: #5c4638 !important;
+  border-color: rgba(197, 160, 89, 0.5) !important;
+  background: rgba(243, 234, 223, 0.95) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-hero__glow,
+  [data-reveal],
+  .card-glass,
+  .content-shield,
+  .quote-card,
+  .posts-lux__card,
+  .methods-kit__card,
+  .pain-card {
+    animation: none !important;
+    transition: none !important;
+  }
 }
