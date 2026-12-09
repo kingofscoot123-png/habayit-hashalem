@@ -12070,14 +12070,15 @@ body.studio-body .impact-bar__num,
   inset-inline: 0;
   bottom: 0;
   z-index: 1;
-  height: clamp(3.25rem, 9vw, 5.5rem);
+  height: clamp(5rem, 14vw, 8rem);
   pointer-events: none;
   background: linear-gradient(
     180deg,
     rgba(250, 245, 239, 0) 0%,
-    rgba(250, 245, 239, 0.28) 35%,
-    rgba(250, 245, 239, 0.72) 68%,
-    rgba(250, 245, 239, 0.96) 100%
+    rgba(250, 245, 239, 0.18) 22%,
+    rgba(250, 245, 239, 0.48) 48%,
+    rgba(250, 245, 239, 0.82) 74%,
+    rgba(250, 245, 239, 1) 100%
   );
 }
 
@@ -12088,31 +12089,46 @@ body.studio-body .impact-bar__num,
 
 @media (max-width: 767px) {
   .hs-hero__soft-edge {
-    height: clamp(3.75rem, 12vw, 6rem);
+    height: clamp(6.5rem, 22vw, 9.5rem);
     background: linear-gradient(
       180deg,
       rgba(250, 245, 239, 0) 0%,
-      rgba(250, 245, 239, 0.2) 28%,
-      rgba(250, 245, 239, 0.58) 62%,
-      rgba(250, 245, 239, 0.92) 88%,
+      rgba(250, 245, 239, 0.12) 18%,
+      rgba(250, 245, 239, 0.38) 40%,
+      rgba(250, 245, 239, 0.7) 62%,
+      rgba(250, 245, 239, 0.92) 82%,
       rgba(250, 245, 239, 1) 100%
     );
   }
 
+  /* Soften mobile glow so it meets soft-edge without a hard cut */
+  .hs-hero__glow {
+    background:
+      linear-gradient(180deg,
+        rgba(250, 245, 239, 0.82) 0%,
+        rgba(250, 245, 239, 0.48) 10%,
+        rgba(250, 245, 239, 0.14) 20%,
+        rgba(250, 245, 239, 0) 30%,
+        rgba(250, 245, 239, 0) 52%,
+        rgba(250, 245, 239, 0.18) 68%,
+        rgba(250, 245, 239, 0.52) 84%,
+        rgba(250, 245, 239, 0.78) 100%) !important;
+  }
+
   .meet-michael {
-    margin-top: -0.45rem;
+    margin-top: -0.85rem;
   }
 }
 
 /* About — luxurious subtitle + larger readable body */
 .about-badge--lux,
 .about-section .about-badge.about-badge--lux {
-  font-family: var(--font-heebo), Heebo, Arial, sans-serif !important;
-  font-size: clamp(1.05rem, 2.8vw, 1.28rem) !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.08em !important;
+  font-family: "Clash Display", var(--font-heebo), Heebo, Arial, sans-serif !important;
+  font-size: clamp(1.12rem, 3vw, 1.35rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
   text-transform: none !important;
-  color: #82152b !important;
+  color: #b38038 !important;
   line-height: 1.35 !important;
 }
 
@@ -12135,8 +12151,8 @@ body.studio-body .impact-bar__num,
 @media (max-width: 767px) {
   .about-badge--lux,
   .about-section .about-badge.about-badge--lux {
-    font-size: clamp(1.15rem, 5vw, 1.35rem) !important;
-    color: #9e1b32 !important;
+    font-size: clamp(1.22rem, 5.4vw, 1.42rem) !important;
+    color: #a67c2d !important;
   }
 
   .about-copy-lux,
@@ -12246,29 +12262,59 @@ body.studio-body .impact-bar__num,
   color: #3a2a24 !important;
 }
 
+.posts-lux__card--tone-burgundy {
+  border-top-color: #82152b !important;
+  background:
+    linear-gradient(165deg, rgba(130, 21, 43, 0.07) 0%, #fffdf9 42%, #ffffff 100%) !important;
+}
 .posts-lux__card--tone-burgundy::before { background: #82152b; }
 .posts-lux__card--tone-burgundy .posts-lux__eyebrow { color: #9e1b32 !important; }
-.posts-lux__card--tone-burgundy .posts-lux__title { color: #5c1220 !important; }
+.posts-lux__card--tone-burgundy .posts-lux__title { color: #82152b !important; }
 
+.posts-lux__card--tone-gold {
+  border-top-color: #c5a059 !important;
+  background:
+    linear-gradient(165deg, rgba(197, 160, 89, 0.14) 0%, #fffdf9 42%, #ffffff 100%) !important;
+}
 .posts-lux__card--tone-gold::before { background: #c5a059; }
-.posts-lux__card--tone-gold .posts-lux__eyebrow { color: #a67c2d !important; }
-.posts-lux__card--tone-gold .posts-lux__title { color: #8a6524 !important; }
+.posts-lux__card--tone-gold .posts-lux__eyebrow { color: #b38038 !important; }
+.posts-lux__card--tone-gold .posts-lux__title { color: #9a6f1f !important; }
 
+.posts-lux__card--tone-sage {
+  border-top-color: #6f8f7a !important;
+  background:
+    linear-gradient(165deg, rgba(111, 143, 122, 0.14) 0%, #fffdf9 42%, #ffffff 100%) !important;
+}
 .posts-lux__card--tone-sage::before { background: #6f8f7a; }
 .posts-lux__card--tone-sage .posts-lux__eyebrow { color: #4f735c !important; }
-.posts-lux__card--tone-sage .posts-lux__title { color: #3d5c48 !important; }
+.posts-lux__card--tone-sage .posts-lux__title { color: #2f5640 !important; }
 
+.posts-lux__card--tone-copper {
+  border-top-color: #b87333 !important;
+  background:
+    linear-gradient(165deg, rgba(184, 115, 51, 0.14) 0%, #fffdf9 42%, #ffffff 100%) !important;
+}
 .posts-lux__card--tone-copper::before { background: #b87333; }
 .posts-lux__card--tone-copper .posts-lux__eyebrow { color: #9a5a22 !important; }
-.posts-lux__card--tone-copper .posts-lux__title { color: #7a4518 !important; }
+.posts-lux__card--tone-copper .posts-lux__title { color: #8a4510 !important; }
 
+.posts-lux__card--tone-wine {
+  border-top-color: #6b2d3c !important;
+  background:
+    linear-gradient(165deg, rgba(107, 45, 60, 0.12) 0%, #fffdf9 42%, #ffffff 100%) !important;
+}
 .posts-lux__card--tone-wine::before { background: #6b2d3c; }
 .posts-lux__card--tone-wine .posts-lux__eyebrow { color: #8a3d52 !important; }
-.posts-lux__card--tone-wine .posts-lux__title { color: #5c1220 !important; }
+.posts-lux__card--tone-wine .posts-lux__title { color: #6b2d3c !important; }
 
+.posts-lux__card--tone-bronze {
+  border-top-color: #8b6914 !important;
+  background:
+    linear-gradient(165deg, rgba(139, 105, 20, 0.12) 0%, #fffdf9 42%, #ffffff 100%) !important;
+}
 .posts-lux__card--tone-bronze::before { background: #8b6914; }
-.posts-lux__card--tone-bronze .posts-lux__eyebrow { color: #a67c2d !important; }
-.posts-lux__card--tone-bronze .posts-lux__title { color: #6e5846 !important; }
+.posts-lux__card--tone-bronze .posts-lux__eyebrow { color: #8b6914 !important; }
+.posts-lux__card--tone-bronze .posts-lux__title { color: #6e4e10 !important; }
 
 @keyframes posts-title-glow {
   0%, 100% { filter: brightness(1); }
@@ -12334,28 +12380,35 @@ body.studio-body .impact-bar__num,
   }
 }
 
-/* שיחת היכרות — cream/gold on burgundy so it does not swallow */
+/* שיחת היכרות — bright warm white + gold icon, not swallowed by burgundy */
 .hs-hero__btn--wa,
 .hs-hero--onphoto .hs-hero__btn--wa,
 .hs-hero--video .hs-hero__btn--wa,
 .lead-hub__alts .hs-hero__btn--wa {
-  color: #fff6e8 !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.02em !important;
-  text-shadow: 0 1px 0 rgba(26, 15, 18, 0.25) !important;
+  color: #fffdf8 !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.03em !important;
+  text-shadow:
+    0 1px 0 rgba(26, 15, 18, 0.35),
+    0 0 12px rgba(255, 248, 230, 0.35) !important;
   -webkit-font-smoothing: antialiased;
+  border: 1.5px solid rgba(240, 217, 160, 0.85) !important;
 }
 
 .hs-hero__btn--wa svg,
 .hs-hero--onphoto .hs-hero__btn--wa svg {
-  color: #f0d9a0 !important;
+  color: #f5d78e !important;
   fill: currentColor;
+  filter: drop-shadow(0 0 4px rgba(245, 215, 142, 0.45));
 }
 
 @media (max-width: 767px) {
   .hs-hero--onphoto .hs-hero__btn--wa {
-    font-size: 1.05rem !important;
-    font-weight: 800 !important;
-    color: #fff8ec !important;
+    font-size: 1.08rem !important;
+    font-weight: 900 !important;
+    color: #ffffff !important;
+    text-shadow:
+      0 1px 0 rgba(26, 15, 18, 0.4),
+      0 0 10px rgba(255, 255, 255, 0.25) !important;
   }
 }
