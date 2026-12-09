@@ -12,7 +12,6 @@ import { BackToTop } from "@/components/BackToTop";
 import { Quotes } from "@/components/sections/Quotes";
 import { Posts } from "@/components/sections/Posts";
 import { Faq } from "@/components/sections/Faq";
-import { AssessmentWidget } from "@/components/sections/AssessmentWidget";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { ScrollProgress } from "@/components/ScrollProgress";
@@ -33,7 +32,7 @@ export default function Page() {
       <ImpactStats />
       <Quotes />
       <Posts />
-      <AssessmentWidget />
+      {/* Assessment lives once inside Faq → LeadForm ("מוכנים להתחיל") */}
       <Faq />
       <Footer />
       <WhatsAppFab />
