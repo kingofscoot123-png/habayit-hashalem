@@ -48,7 +48,9 @@ export function Methods() {
           </h2>
           <span className="methods-kit__rule" aria-hidden="true" />
           <p className="methods-kit__lead leading-relaxed">
-            <HighlightCopy text={content.methods.hint} />
+            <span className="methods-kit__hint-lux">
+              <HighlightCopy text={content.methods.hint} />
+            </span>
           </p>
         </header>
 

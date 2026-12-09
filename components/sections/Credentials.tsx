@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AccentLead } from "@/components/AccentLead";
 import { content } from "@/content";
 
@@ -8,6 +9,7 @@ type CertItem = (typeof content.credentials.items)[number];
 
 export function Credentials() {
   const [view, setView] = useState<CertItem | null>(null);
+  const [portalReady, setPortalReady] = useState(false);
   const groups = useMemo(() => {
     const map = new Map<string, CertItem[]>();
     for (const item of content.credentials.items) {
@@ -19,13 +21,49 @@ export function Credentials() {
   }, []);
 
   useEffect(() => {
+    setPortalReady(true);
+  }, []);
+
+  useEffect(() => {
     if (!view) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setView(null);
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      document.removeEventListener("keydown", onKey);
+    };
   }, [view]);
+
+  const modal =
+    view && portalReady
+      ? createPortal(
+          <div className="method-modal cert-modal is-on" role="dialog" aria-modal="true" aria-label={view.alt}>
+            <button
+              type="button"
+              className="method-modal__backdrop cert-modal__backdrop"
+              aria-label="סגירה"
+              onClick={() => setView(null)}
+            />
+            <div className="cert-modal__panel method-modal__panel">
+              <button
+                type="button"
+                className="cert-modal__close"
+                aria-label="סגירה"
+                onClick={() => setView(null)}
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+              <img src={view.src} alt={view.alt} />
+              <p className="cert-modal__caption">{view.alt}</p>
+            </div>
+          </div>,
+          document.body,
+        )
+      : null;
 
   return (
     <section id="credentials" className="mishpacha-canvas px-5 py-16 sm:px-6 lg:px-16 lg:py-[100px]">
@@ -58,17 +96,7 @@ export function Credentials() {
         ))}
       </div>
 
-      {view ? (
-        <div className="method-modal is-on" role="dialog" aria-modal="true" aria-label={view.alt}>
-          <button type="button" className="method-modal__backdrop" aria-label="סגירה" onClick={() => setView(null)} />
-          <div className="cert-modal__panel">
-            <img src={view.src} alt={view.alt} />
-            <button type="button" className="btn-ghost mt-5 rounded-2xl px-5 py-2.5 text-base font-semibold" onClick={() => setView(null)}>
-              סגירה
-            </button>
-          </div>
-        </div>
-      ) : null}
+      {modal}
     </section>
   );
 }

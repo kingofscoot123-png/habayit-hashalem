@@ -152,7 +152,12 @@ export function Why() {
               className="card-glass why-depth why-depth--active is-on rounded-2xl border-t-4 border-[#82152B] bg-white/95 p-6 shadow-2xl shadow-[#82152B]/15 backdrop-blur-md md:p-8"
             >
               <span className="why-depth__n">{stepLabel}</span>
-              <h3>{current.title}</h3>
+              <h3>
+                <span className="why-depth__emoji" aria-hidden="true">
+                  {current.emoji}
+                </span>
+                {current.title}
+              </h3>
               <p>{current.body}</p>
             </article>
             <div className="why-radar__picks" role="tablist" aria-label={content.why.title}>
@@ -165,6 +170,9 @@ export function Why() {
                   className={`why-radar__pick ${i === active ? "is-on" : ""}`}
                   onClick={() => pick(i)}
                 >
+                  <span className="why-radar__pick-emoji" aria-hidden="true">
+                    {item.emoji}
+                  </span>
                   {String(i + 1).padStart(2, "0")} {item.title}
                 </button>
               ))}

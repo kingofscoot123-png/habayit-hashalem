@@ -24,9 +24,9 @@ export function Pain() {
       const desktop = window.matchMedia("(min-width: 768px)").matches;
       const tallest = cards.reduce((max, card) => Math.max(max, card.scrollHeight), 0);
       if (tallest <= 0) return;
-      // Keep the full card (title + body) inside the pinned desktop viewport.
+      // Desktop: roomy card, still inside the pinned viewport with welcome above.
       const cap = desktop
-        ? Math.max(420, Math.round(window.innerHeight - 200))
+        ? Math.max(520, Math.round(window.innerHeight - 170))
         : Number.POSITIVE_INFINITY;
       stage.style.minHeight = `${Math.min(tallest, cap)}px`;
       if (desktop) {
