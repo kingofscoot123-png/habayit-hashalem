@@ -39,14 +39,14 @@ export function Providers({ children }: { children: React.ReactNode }) {
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
         gsap.fromTo(
           el,
-          { y: desktop ? 18 : 12, opacity: 0 },
+          { y: desktop ? 36 : 22, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: desktop ? 0.58 : 0.42,
+            duration: desktop ? 0.85 : 0.62,
             delay: Number(el.dataset.delay || 0),
-            ease: "power2.out",
-            scrollTrigger: { trigger: el, start: "top 92%", once: true },
+            ease: "power3.out",
+            scrollTrigger: { trigger: el, start: "top 88%", once: true },
           },
         );
       });
@@ -56,14 +56,14 @@ export function Providers({ children }: { children: React.ReactNode }) {
         if (kids.length === 0) return;
         gsap.fromTo(
           kids,
-          { y: desktop ? 16 : 10, opacity: 0 },
+          { y: desktop ? 28 : 18, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: desktop ? 0.5 : 0.38,
-            stagger: 0.055,
-            ease: "power2.out",
-            scrollTrigger: { trigger: wrap, start: "top 90%", once: true },
+            duration: desktop ? 0.7 : 0.52,
+            stagger: 0.08,
+            ease: "power3.out",
+            scrollTrigger: { trigger: wrap, start: "top 88%", once: true },
           },
         );
       });

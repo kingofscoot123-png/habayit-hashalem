@@ -27,7 +27,7 @@ export function Why() {
         </p>
       </div>
 
-      <div className="why-grid-cards mx-auto max-w-6xl" data-reveal>
+      <div className="why-grid-cards mx-auto max-w-6xl" data-stagger>
         {items.map((item, i) => (
           <article key={item.title} className="why-grid-card card-glass rounded-2xl border-t-4 border-[#82152B] bg-white p-5 shadow-xl md:p-6">
             <span className="why-grid-card__n">{String(i + 1).padStart(2, "0")}</span>

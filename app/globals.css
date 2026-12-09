@@ -4251,16 +4251,64 @@ body.studio-body .hs-hero__clinic-line,
     transform: none;
   }
 
+  /* Dramatic dark scrim — strongest behind the RTL copy column */
   .hs-hero__glow {
     background:
-      radial-gradient(ellipse 56% 78% at 92% 46%, rgba(250, 245, 239, 0.97) 0%, rgba(250, 245, 239, 0.68) 36%, rgba(250, 245, 239, 0) 70%),
+      radial-gradient(ellipse 62% 88% at 100% 48%, rgba(20, 12, 14, 0.82) 0%, rgba(20, 12, 14, 0.55) 38%, rgba(20, 12, 14, 0) 72%),
       linear-gradient(90deg,
-        rgba(250, 245, 239, 0.05) 0%,
-        rgba(250, 245, 239, 0) 18%,
-        rgba(250, 245, 239, 0.16) 50%,
-        rgba(250, 245, 239, 0.58) 68%,
-        rgba(250, 245, 239, 0.92) 84%,
-        rgba(250, 245, 239, 0.98) 100%);
+        rgba(20, 12, 14, 0.12) 0%,
+        rgba(20, 12, 14, 0.08) 28%,
+        rgba(20, 12, 14, 0.28) 52%,
+        rgba(20, 12, 14, 0.58) 70%,
+        rgba(20, 12, 14, 0.78) 86%,
+        rgba(20, 12, 14, 0.88) 100%),
+      linear-gradient(180deg, rgba(20, 12, 14, 0.22) 0%, transparent 28%, transparent 72%, rgba(20, 12, 14, 0.35) 100%);
+    animation: none;
+  }
+
+  body.studio-body .hs-hero__brand-word,
+  .hs-hero__brand-word {
+    color: #faf6ef !important;
+    font-size: clamp(3.1rem, 6.2vw, 5.2rem) !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.02em !important;
+    word-spacing: 0.16em !important;
+    line-height: 1.05 !important;
+    text-shadow:
+      0 2px 24px rgba(0, 0, 0, 0.45),
+      0 1px 0 rgba(255, 250, 243, 0.12);
+  }
+
+  body.studio-body .hs-hero__person-line,
+  .hs-hero__person-line {
+    color: #e8c988 !important;
+    font-size: clamp(1.15rem, 1.8vw, 1.45rem) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .hs-hero__house-mark,
+  .hs-hero__house-mark--after-heart {
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 10px rgba(197, 160, 89, 0.35));
+  }
+
+  .hs-hero__heart {
+    color: #e8c988 !important;
+  }
+
+  .hs-hero__heart-rule__line {
+    background: linear-gradient(90deg, transparent, rgba(232, 201, 136, 0.85), transparent) !important;
+  }
+
+  .hs-hero--onphoto .hs-hero__cred-badge {
+    background: rgba(250, 246, 239, 0.14) !important;
+    border-color: rgba(232, 201, 136, 0.45) !important;
+    color: #faf6ef !important;
+  }
+
+  .hs-hero--onphoto .hs-hero__address {
+    background: rgba(250, 246, 239, 0.92) !important;
   }
 
   .hs-hero__copy {
@@ -11058,5 +11106,416 @@ body.studio-body,
   .pain-card {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* =========================================================
+ * BOLD LUX UPGRADE — dramatic, felt redesign
+ * Hero scrim · type hierarchy · clean BGs · reveal · cards
+ * ========================================================= */
+
+/* --- 3) Mute busy artwork / leaf-molecule backdrop --- */
+.site-artwork__img {
+  opacity: 0.08 !important;
+  filter: saturate(0.35) contrast(0.9) brightness(1.15);
+}
+
+.site-backdrop::after {
+  background:
+    linear-gradient(180deg, rgba(250, 245, 239, 0.94) 0%, rgba(243, 234, 223, 0.92) 45%, rgba(250, 245, 239, 0.96) 100%) !important;
+}
+
+.site-ambient__glow,
+.site-ambient__stars,
+.site-backdrop__dots,
+.site-backdrop__orb {
+  opacity: 0.12 !important;
+}
+
+.studio-main::before {
+  background:
+    radial-gradient(ellipse 60% 40% at 12% 8%, rgba(111, 143, 122, 0.06), transparent 62%),
+    radial-gradient(ellipse 50% 36% at 90% 82%, rgba(130, 21, 43, 0.04), transparent 65%) !important;
+}
+
+.studio-main::after {
+  opacity: 0.028 !important;
+}
+
+.mishpacha-canvas {
+  background-color: transparent !important;
+}
+
+/* One quiet sage-tinted section (Why) */
+.why-radar--grid,
+#why {
+  background: linear-gradient(180deg, rgba(111, 143, 122, 0.08) 0%, rgba(250, 245, 239, 0.2) 42%, transparent 100%);
+}
+
+.section-title-rule::after,
+.posts-lux__rule,
+.methods-kit__rule {
+  background: linear-gradient(90deg, transparent, var(--sage), var(--gold), var(--sage), transparent) !important;
+}
+
+/* --- 1) Hero — dark scrim + huge cream title (mobile base) --- */
+.hs-hero__glow {
+  background:
+    linear-gradient(180deg,
+      rgba(18, 10, 12, 0.72) 0%,
+      rgba(18, 10, 12, 0.42) 14%,
+      rgba(18, 10, 12, 0.08) 28%,
+      rgba(18, 10, 12, 0) 40%,
+      rgba(18, 10, 12, 0) 62%,
+      rgba(18, 10, 12, 0.22) 78%,
+      rgba(18, 10, 12, 0.55) 100%) !important;
+  animation: none !important;
+}
+
+body.studio-body .hs-hero__brand-word,
+.hs-hero__brand-word {
+  color: #faf6ef !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.02em !important;
+  word-spacing: 0.16em !important;
+  text-shadow:
+    0 2px 20px rgba(0, 0, 0, 0.5),
+    0 1px 0 rgba(255, 250, 243, 0.15) !important;
+}
+
+body.studio-body .hs-hero__person-line,
+.hs-hero__person-line {
+  color: #e8c988 !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45) !important;
+}
+
+.hs-hero__heart {
+  color: #e8c988 !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+}
+
+.hs-hero__heart-rule__line {
+  background: linear-gradient(90deg, transparent, rgba(232, 201, 136, 0.9), transparent) !important;
+}
+
+.hs-hero__house-mark,
+.hs-hero__house-mark--after-heart {
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.4)) drop-shadow(0 0 12px rgba(197, 160, 89, 0.4)) !important;
+}
+
+@media (max-width: 767px) {
+  body.studio-body .hs-hero__brand-word,
+  .hs-hero__brand-word {
+    font-size: clamp(1.85rem, 8.2vw, 2.35rem) !important;
+    font-weight: 900 !important;
+    line-height: 1.08 !important;
+  }
+
+  body.studio-body .hs-hero__person-line,
+  .hs-hero__person-line {
+    font-size: clamp(0.95rem, 3.6vw, 1.08rem) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  .hs-hero--onphoto .hs-hero__cred-badge {
+    background: rgba(250, 246, 239, 0.16) !important;
+    border-color: rgba(232, 201, 136, 0.5) !important;
+    color: #faf6ef !important;
+    backdrop-filter: blur(6px);
+  }
+
+  .hs-hero--onphoto .hs-hero__address {
+    background: rgba(250, 246, 239, 0.94) !important;
+    color: #5c4638 !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .hs-hero__glow {
+    background:
+      radial-gradient(ellipse 64% 90% at 100% 48%, rgba(16, 9, 11, 0.86) 0%, rgba(16, 9, 11, 0.58) 36%, rgba(16, 9, 11, 0) 72%),
+      linear-gradient(90deg,
+        rgba(16, 9, 11, 0.14) 0%,
+        rgba(16, 9, 11, 0.1) 26%,
+        rgba(16, 9, 11, 0.32) 52%,
+        rgba(16, 9, 11, 0.62) 70%,
+        rgba(16, 9, 11, 0.82) 86%,
+        rgba(16, 9, 11, 0.9) 100%),
+      linear-gradient(180deg, rgba(16, 9, 11, 0.28) 0%, transparent 26%, transparent 74%, rgba(16, 9, 11, 0.38) 100%) !important;
+    animation: none !important;
+  }
+
+  body.studio-body .hs-hero__brand-word,
+  .hs-hero__brand-word {
+    font-size: clamp(3.25rem, 6.4vw, 5.4rem) !important;
+    font-weight: 900 !important;
+    line-height: 1.02 !important;
+  }
+
+  body.studio-body .hs-hero__person-line,
+  .hs-hero__person-line {
+    font-size: clamp(1.2rem, 1.9vw, 1.55rem) !important;
+    letter-spacing: 0.09em !important;
+  }
+
+  .hs-hero--onphoto .hs-hero__cred-badge {
+    background: rgba(250, 246, 239, 0.14) !important;
+    border-color: rgba(232, 201, 136, 0.48) !important;
+    color: #faf6ef !important;
+  }
+
+  .hs-hero--onphoto .hs-hero__address {
+    background: rgba(250, 246, 239, 0.94) !important;
+  }
+
+  .hs-hero--onphoto .hs-hero__btn {
+    min-height: 3.35rem !important;
+    padding-block: 0.85rem !important;
+    padding-inline: 1.75rem !important;
+    font-size: 1.12rem !important;
+    font-weight: 800 !important;
+  }
+
+  .hs-hero--onphoto .hs-hero__btn--wa {
+    min-width: min(100%, 24rem) !important;
+    box-shadow:
+      0 18px 40px -12px rgba(130, 21, 43, 0.7),
+      0 0 0 1px rgba(197, 160, 89, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+    transform: scale(1.02);
+  }
+}
+
+@media (min-width: 1100px) {
+  body.studio-body .hs-hero__brand-word,
+  .hs-hero__brand-word {
+    font-size: clamp(3.8rem, 5.8vw, 5.6rem) !important;
+  }
+}
+
+/* --- 2) Typography hierarchy — heavy titles vs body --- */
+h1, h2, h3,
+.text-h2,
+.section-title-rule,
+.section-welcome,
+.pain-card__copy h3,
+.treat-scroll__title,
+.why-grid-card__title,
+.posts-lux__title,
+.methods-kit .text-h2,
+.methods-kit__name,
+.meet-michael__name,
+.quote-card__punch,
+.faq-item summary,
+.assess__card h2 {
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+}
+
+h2,
+.text-h2,
+.section-title-rule {
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem) !important;
+  line-height: 1.2 !important;
+}
+
+h3,
+.pain-card__copy h3,
+.why-grid-card__title,
+.methods-kit__name,
+.posts-lux__title,
+.treat-scroll__title {
+  font-size: clamp(1.25rem, 2vw, 1.55rem) !important;
+  line-height: 1.3 !important;
+}
+
+.text-body,
+.text-lead,
+.text-ink,
+.pain-card__copy p,
+.why-grid-card__body,
+.methods-kit__teaser,
+.methods-kit__detail-text,
+.quote-card p,
+.posts-lux__card p {
+  font-weight: 450 !important;
+  font-size: clamp(1rem, 1.15vw, 1.08rem) !important;
+  line-height: 1.7 !important;
+}
+
+/* --- 4) GSAP owns reveal — kill competing CSS rise --- */
+[data-reveal] {
+  animation: none !important;
+}
+
+/* --- 5) Uniform cards + hover lift --- */
+.card-glass,
+.content-shield,
+.quote-card,
+.posts-lux__card,
+.methods-kit__card,
+.pain-card,
+.why-grid-card,
+.why-depth,
+.clinic-card,
+.cert-tile__frame,
+.assess__card,
+.faq-item,
+.faq-item--neo {
+  border-radius: 1.15rem !important;
+  box-shadow:
+    0 14px 32px -18px rgba(92, 70, 56, 0.22),
+    0 0 0 1px rgba(197, 160, 89, 0.16) !important;
+  transition:
+    transform 0.4s var(--ease-palomar),
+    box-shadow 0.4s var(--ease-palomar),
+    border-color 0.3s ease !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-glass:hover,
+  .content-shield:hover,
+  .quote-card:hover,
+  .posts-lux__card:hover,
+  .methods-kit__card:hover,
+  .pain-card:hover,
+  .why-grid-card:hover,
+  .clinic-card:hover,
+  .cert-tile:hover .cert-tile__frame,
+  .faq-item:hover {
+    transform: translateY(-6px) !important;
+    box-shadow:
+      0 28px 52px -18px rgba(92, 70, 56, 0.32),
+      0 0 0 1px rgba(197, 160, 89, 0.32) !important;
+  }
+
+  .hs-hero__btn:hover,
+  .btn-burgundy:hover {
+    transform: translateY(-3px) !important;
+  }
+
+  .hs-hero__btn--wa:hover {
+    transform: translateY(-3px) scale(1.03) !important;
+    box-shadow:
+      0 22px 44px -10px rgba(130, 21, 43, 0.75),
+      0 0 0 1px rgba(197, 160, 89, 0.45) !important;
+  }
+}
+
+/* --- 6) Impact — deep clean burgundy + huge numbers --- */
+.impact-bar,
+.impact-bar--burgundy {
+  background: #6e1022 !important;
+  background-image: none !important;
+  border: 1px solid rgba(197, 160, 89, 0.38) !important;
+  box-shadow:
+    0 28px 56px -20px rgba(70, 12, 22, 0.55),
+    inset 0 1px 0 rgba(197, 160, 89, 0.22) !important;
+}
+
+.impact-bar__num {
+  font-size: clamp(2.75rem, 6.5vw, 4.25rem) !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+  color: #e8c988 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.impact-bar__title {
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem) !important;
+  font-weight: 800 !important;
+}
+
+.impact-bar__label {
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+  opacity: 0.95;
+}
+
+.impact-bar__cell {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(197, 160, 89, 0.28) !important;
+  padding: 1.35rem 1rem !important;
+}
+
+/* --- 7) Premium buttons --- */
+.btn-burgundy,
+.hs-hero__btn--wa,
+.site-nav a.rounded-full.bg-burgundy {
+  min-height: 3.15rem !important;
+  padding-inline: 1.65rem !important;
+  font-weight: 800 !important;
+  font-size: 1.08rem !important;
+  letter-spacing: 0.02em;
+  box-shadow:
+    0 16px 32px -14px rgba(130, 21, 43, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  transition: transform 0.28s var(--ease-palomar), background 0.28s ease, box-shadow 0.28s ease !important;
+}
+
+.btn-burgundy:hover,
+.hs-hero__btn--wa:hover,
+.site-nav a.rounded-full.bg-burgundy:hover {
+  background: var(--burgundy-bright) !important;
+}
+
+/* --- 8) Sage accents (icons / dividers / soft fills) --- */
+.why-grid-card__n,
+.methods-kit__index,
+.about-badge,
+.meet-michael__eyebrow {
+  background: var(--sage-soft) !important;
+  color: var(--sage) !important;
+}
+
+.impact-bar__pill::before {
+  background: var(--sage) !important;
+  box-shadow: 0 0 10px rgba(111, 143, 122, 0.55) !important;
+}
+
+/* --- 9) Certs — straight, clean white grid --- */
+.cert-tile,
+.cert-tile__frame,
+.cert-tile__frame img,
+.about-cert-card,
+.about-cert-card img,
+.cert-photo,
+.cert-photo img {
+  transform: none !important;
+  rotate: none !important;
+}
+
+.cert-tile__frame {
+  background: #ffffff !important;
+  border-radius: 1.1rem !important;
+  border: 1px solid rgba(197, 160, 89, 0.28) !important;
+  box-shadow: 0 16px 34px -20px rgba(92, 70, 56, 0.28) !important;
+  padding: 0.75rem !important;
+}
+
+.cert-tile__frame img {
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #ffffff !important;
+}
+
+.cert-grid {
+  gap: 1.15rem !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-glass:hover,
+  .content-shield:hover,
+  .quote-card:hover,
+  .posts-lux__card:hover,
+  .methods-kit__card:hover,
+  .pain-card:hover,
+  .why-grid-card:hover,
+  .hs-hero__btn:hover,
+  .btn-burgundy:hover,
+  .hs-hero__btn--wa:hover {
+    transform: none !important;
   }
 }

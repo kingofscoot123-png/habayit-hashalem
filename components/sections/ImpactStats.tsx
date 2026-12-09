@@ -13,7 +13,7 @@ function useCountUp(target: number, run: boolean) {
     const start = performance.now();
     let raf = 0;
     const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / 1100);
+      const p = Math.min(1, (now - start) / 1450);
       const eased = 1 - Math.pow(1 - p, 3);
       setN(Math.round(eased * target));
       if (p < 1) raf = requestAnimationFrame(tick);
@@ -51,6 +51,7 @@ export function ImpactStats() {
     <section
       className="impact-bar impact-bar--burgundy mx-5 my-8 rounded-2xl border border-[#C5A059]/40 p-8 text-white shadow-2xl sm:mx-6 lg:mx-16"
       aria-label={content.impact.title}
+      data-reveal
     >
       <div ref={ref} className="impact-bar__inner mx-auto max-w-5xl">
         <div className="impact-bar__live">

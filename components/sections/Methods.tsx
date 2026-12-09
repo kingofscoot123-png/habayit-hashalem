@@ -41,7 +41,7 @@ export function Methods() {
       aria-label={content.methods.title}
     >
       <div className="methods-kit__shell">
-        <header className="methods-kit__head">
+        <header className="methods-kit__head" data-reveal>
           <p className="methods-kit__eyebrow">{content.methods.core}</p>
           <h2 className="section-title-rule text-h2 text-[#82152B]">
             <AccentLead text={content.methods.title} />
@@ -54,7 +54,7 @@ export function Methods() {
           </p>
         </header>
 
-        <div className="methods-kit__list" role="list">
+        <div className="methods-kit__list" role="list" data-stagger>
           {items.map((item, i) => {
             const isOpen = open === i;
             const panelId = `method-panel-${i}`;

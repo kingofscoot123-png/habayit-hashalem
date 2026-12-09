@@ -68,7 +68,7 @@ export function Credentials() {
         </h2>
         <p className="mt-3 text-body text-ink">{content.credentials.lead}</p>
       </div>
-      <div className="cert-grid mx-auto max-w-5xl" data-reveal>
+      <div className="cert-grid mx-auto max-w-5xl" data-stagger>
         {items.map((item) => (
           <button
             key={item.src}
