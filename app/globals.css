@@ -3459,7 +3459,7 @@ a.clinic-address {
     height: 100% !important;
     max-height: min(38vh, 300px) !important;
     object-fit: cover !important;
-    object-position: 50% 22% !important;
+    object-position: 50% 12% !important;
   }
 
   .pain-card:nth-child(2) .pain-card__media img {
@@ -11636,7 +11636,7 @@ body.studio-body,
 
   .hs-hero--onphoto .hs-hero__plate-img {
     object-fit: cover !important;
-    object-position: 50% 18% !important;
+    object-position: 50% 12% !important;
   }
 
   .hs-hero--onphoto .hs-hero__copy {
