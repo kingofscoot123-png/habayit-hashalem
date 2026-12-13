@@ -3,7 +3,7 @@ import { LegalPage } from "@/components/LegalPage";
 import { content } from "@/content";
 
 export const metadata: Metadata = {
-  title: "מדיניות פרטיות · הבית השלם",
+  title: "מדיניות פרטיות",
   description: "איך הבית השלם ומיכאל מרום מתייחסים לפרטיות באתר ובקליניקה.",
 };
 

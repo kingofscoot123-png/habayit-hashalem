@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Providers } from "@/components/Providers";
+import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { SiteBackdrop } from "@/components/SiteBackdrop";
 import { asset } from "@/lib/asset";
 import "./globals.css";
+
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://habayit-hashalem.vercel.app";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -11,18 +15,57 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://habayit-hashalem.vercel.app"),
-  title: "הבית השלם · מיכאל מרום",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "טיפול רגשי לילדים נוער ומבוגרים בראש העין | הבית השלם · מיכאל מרום",
+    template: "%s | הבית השלם · מיכאל מרום",
+  },
   description:
-    "טיפול רגשי לילדים, נוער ומבוגרים בראש העין. שקט, ביטחון וכלים לחיים.",
+    "טיפול רגשי לילדים, נוער ומבוגרים בראש העין. שקט, ביטחון וכלים לחיים. קליניקת הבית השלם של מיכאל מרום — NLP, חרדה, טראומה וליווי אישי.",
+  keywords: [
+    "טיפול רגשי",
+    "טיפול רגשי לילדים",
+    "טיפול רגשי לנוער",
+    "טיפול רגשי למבוגרים",
+    "מטפל רגשי ראש העין",
+    "קליניקה ראש העין",
+    "חרדה",
+    "טראומה",
+    "NLP",
+    "מיכאל מרום",
+    "הבית השלם",
+  ],
+  authors: [{ name: "מיכאל מרום" }],
+  creator: "מיכאל מרום",
+  publisher: "הבית השלם",
+  category: "health",
+  alternates: {
+    canonical: "/",
+    languages: { "he-IL": "/" },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "הבית השלם · מיכאל מרום",
-    description: "טיפול רגשי לילדים, נוער ומבוגרים בראש העין.",
-    images: [{ url: "images/treatment-calm.jpg", width: 1600, height: 900 }],
+    type: "website",
+    locale: "he_IL",
+    url: "/",
+    siteName: "הבית השלם",
+    title: "טיפול רגשי לילדים נוער ומבוגרים בראש העין | הבית השלם",
+    description: "טיפול רגשי לילדים, נוער ומבוגרים בראש העין. שקט, ביטחון וכלים לחיים.",
+    images: [{ url: "images/treatment-calm.jpg", width: 1600, height: 900, alt: "הבית השלם · טיפול רגשי" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "הבית השלם · מיכאל מרום",
+    title: "טיפול רגשי לילדים נוער ומבוגרים בראש העין | הבית השלם",
     description: "טיפול רגשי לילדים, נוער ומבוגרים בראש העין.",
     images: ["images/treatment-calm.jpg"],
   },
@@ -62,6 +105,7 @@ export default function RootLayout({
         className="studio-body antialiased"
         style={{ fontFamily: '"Assistant", "Helvetica Neue", Arial, sans-serif' }}
       >
+        <SeoJsonLd />
         <SiteBackdrop />
         <div className="relative z-10">
           <Providers>{children}</Providers>
