@@ -3,7 +3,7 @@ import { LegalPage } from "@/components/LegalPage";
 import { content } from "@/content";
 
 export const metadata: Metadata = {
-  title: "תנאי שימוש · הבית השלם",
+  title: "תנאי שימוש",
   description: "תנאי השימוש באתר הבית השלם של מיכאל מרום.",
 };
 

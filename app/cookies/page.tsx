@@ -3,7 +3,7 @@ import { LegalPage } from "@/components/LegalPage";
 import { content } from "@/content";
 
 export const metadata: Metadata = {
-  title: "הודעת קוקיז · הבית השלם",
+  title: "הודעת קוקיז",
   description: "אילו קוקיז האתר של הבית השלם משתמש בהם.",
 };
 
