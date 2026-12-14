@@ -142,8 +142,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
       });
     }
 
+    const hotelFilm = !!document.querySelector(".arrival-palace-scroll");
+
     const lenis =
-      !reduced && desktop
+      !reduced && desktop && !hotelFilm
         ? new Lenis({
             lerp: 0.18,
             smoothWheel: true,

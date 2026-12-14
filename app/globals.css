@@ -12058,3 +12058,131 @@ body.studio-body .impact-bar__num,
     display: none !important;
   }
 }
+
+html:has(.arrival-palace-scroll),
+html:has(.arrival-palace-scroll) body.studio-body {
+  background-color: #141312;
+  color: #f3ebe0;
+  font-family: Heebo, "Helvetica Neue", Arial, sans-serif;
+}
+
+html:has(.arrival-palace-scroll) .site-backdrop {
+  display: none;
+}
+
+/* Clinic type rules use !important; restore palace ivory, Heebo, and Frank Ruhl Libre. */
+body.studio-body .arrival-palace-scroll {
+  font-family: Heebo, "Albert Sans", ui-sans-serif, system-ui, sans-serif !important;
+}
+
+body.studio-body .arrival-palace-scroll h1,
+body.studio-body .arrival-palace-scroll h2,
+body.studio-body .arrival-palace-scroll h3,
+body.studio-body .arrival-palace-scroll h4,
+body.studio-body .arrival-palace-scroll p,
+body.studio-body .arrival-palace-scroll li,
+body.studio-body .arrival-palace-scroll span,
+body.studio-body .arrival-palace-scroll dt,
+body.studio-body .arrival-palace-scroll dd,
+body.studio-body .arrival-palace-scroll a,
+body.studio-body .arrival-palace-scroll button,
+body.studio-body .arrival-palace-scroll em,
+body.studio-body .arrival-palace-scroll b,
+body.studio-body .arrival-palace-scroll i {
+  color: inherit !important;
+  font-family: inherit !important;
+  font-weight: inherit !important;
+  letter-spacing: inherit !important;
+}
+
+body.studio-body .arrival-palace-scroll .aps-title,
+body.studio-body .arrival-palace-scroll .aps-house-title,
+body.studio-body .arrival-palace-scroll .aps-rooms-title,
+body.studio-body .arrival-palace-scroll .aps-room-title,
+body.studio-body .arrival-palace-scroll .aps-note-text,
+body.studio-body .arrival-palace-scroll .aps-statement,
+body.studio-body .arrival-palace-scroll .aps-fact-value,
+body.studio-body .arrival-palace-scroll .aps-italic {
+  color: #f3ebe0 !important;
+  font-family: "Frank Ruhl Libre", Georgia, serif !important;
+  font-weight: 400 !important;
+}
+
+body.studio-body .arrival-palace-scroll .aps-title {
+  font-style: italic !important;
+}
+
+body.studio-body .arrival-palace-scroll .aps-kicker,
+body.studio-body .arrival-palace-scroll .aps-brand,
+body.studio-body .arrival-palace-scroll .aps-house-text,
+body.studio-body .arrival-palace-scroll .aps-room-text,
+body.studio-body .arrival-palace-scroll .aps-nav,
+body.studio-body .arrival-palace-scroll .aps-sound {
+  font-family: Heebo, "Helvetica Neue", Arial, sans-serif !important;
+}
+
+body.studio-body .arrival-palace-scroll .aps-kicker {
+  color: rgba(243, 235, 224, 0.7) !important;
+  font-weight: 500 !important;
+}
+
+body.studio-body .arrival-palace-scroll .aps-label,
+body.studio-body .arrival-palace-scroll .aps-note-number,
+body.studio-body .arrival-palace-scroll .aps-fact-title,
+body.studio-body .arrival-palace-scroll .aps-room-art {
+  color: #c9a468 !important;
+  font-family: Heebo, "Helvetica Neue", Arial, sans-serif !important;
+  font-weight: 500 !important;
+}
+
+body.studio-body .arrival-palace-scroll .aps-house-text,
+body.studio-body .arrival-palace-scroll .aps-room-text {
+  color: rgba(243, 235, 224, 0.64) !important;
+  font-weight: 400 !important;
+}
+
+body.studio-body .arrival-palace-scroll .aps-full {
+  color: #141312 !important;
+  font-family: Heebo, "Helvetica Neue", Arial, sans-serif !important;
+  font-weight: 600 !important;
+}
+
+body.studio-body .arrival-palace-scroll .aps-brand b {
+  color: #c9a468 !important;
+  font-weight: 500 !important;
+}
+
+#booking h2 {
+  color: #f3ebe0 !important;
+  font-family: "Frank Ruhl Libre", Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+}
+
+#booking p {
+  color: rgba(243, 235, 224, 0.72) !important;
+  font-family: Heebo, "Helvetica Neue", Arial, sans-serif !important;
+  font-weight: 400 !important;
+  line-height: 1.7 !important;
+}
+
+footer[data-tone="palace"] .text-caption {
+  color: #c9a468 !important;
+  font-family: Heebo, "Helvetica Neue", Arial, sans-serif !important;
+  font-weight: 500 !important;
+}
+
+footer[data-tone="palace"] .text-lead {
+  color: #f3ebe0 !important;
+  font-family: Heebo, "Helvetica Neue", Arial, sans-serif !important;
+}
+
+footer[data-tone="palace"] .clinic-address,
+footer[data-tone="palace"] a.clinic-address {
+  color: rgba(243, 235, 224, 0.72) !important;
+  font-weight: 500 !important;
+}
+
+footer[data-tone="palace"] nav a {
+  color: rgba(243, 235, 224, 0.64) !important;
+}
