@@ -11,6 +11,7 @@ const hebrewSans = [
 ] as const;
 
 const hebrewDisplay = [
+  "Frank Ruhl Libre",
   "Clash Display",
   "var(--font-heebo)",
   "Heebo",
