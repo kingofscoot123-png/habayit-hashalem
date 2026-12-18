@@ -52,7 +52,7 @@ export function LeadForm() {
           {!done ? (
             <div className="assess__step lead-step-panel">
               <h4>{content.assessment.title}</h4>
-              <p>{content.assessment.lead}</p>
+              <p className="assess__lead">{content.assessment.lead}</p>
               <p className="assess__progress">
                 שאלה {step + 1} מתוך {questions.length}
               </p>

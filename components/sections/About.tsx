@@ -26,7 +26,7 @@ export function About() {
 
         <div className="card-glass content-shield about-lux-card rounded-2xl border-t-4 border-[#82152B] bg-white/95 p-6 shadow-2xl shadow-[#82152B]/15 backdrop-blur-md md:p-8">
           <div data-reveal>
-            <p className="about-badge mb-3 text-sm font-bold uppercase tracking-widest">{content.who.title}</p>
+            <p className="about-badge about-badge--lux mb-3">{content.who.title}</p>
             <h2 className="section-title-rule text-h2 about-lux-name">
               <AccentLead text={content.who.name} />
             </h2>
@@ -37,17 +37,17 @@ export function About() {
                 </span>
               ))}
             </div>
-            <p className="about-copy-soft mt-4 text-lead">
+            <p className="about-copy-soft about-copy-lux mt-4 text-lead">
               <HighlightCopy text={content.who.role} />
             </p>
-            <p className="about-copy-soft mt-2 text-body">
+            <p className="about-copy-soft about-copy-lux mt-2 text-body">
               <HighlightCopy text={content.who.years} />
             </p>
           </div>
 
-          <div className="mt-8 space-y-5" data-reveal>
+          <div className="mt-8 space-y-6 about-copy-stack" data-reveal>
             {content.who.paragraphs.map((p) => (
-              <p key={p} className="about-copy-soft text-body">
+              <p key={p} className="about-copy-soft about-copy-lux text-body">
                 <HighlightCopy text={p} />
               </p>
             ))}
