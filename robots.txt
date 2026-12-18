@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://kingofscoot123-png.github.io/habayit-hashalem
+Sitemap: https://kingofscoot123-png.github.io/habayit-hashalem/sitemap.xml
