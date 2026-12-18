@@ -5,6 +5,7 @@ import { content } from "@/content";
 export const metadata: Metadata = {
   title: "הודעת קוקיז · הקשבה לנפש",
   description: "אילו קוקיז האתר של הקשבה לנפש משתמש בהם.",
+  alternates: { canonical: "/cookies/" },
 };
 
 export default function CookiesPage() {

@@ -4,9 +4,8 @@ const isGithubPages = process.env.GITHUB_PAGES === "true";
 const basePath = isGithubPages ? "/habayit-hashalem" : "";
 const siteUrl = isGithubPages
   ? "https://kingofscoot123-png.github.io/habayit-hashalem"
-  : process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://habayit-hashalem.vercel.app";
+  : process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+    "https://hakshava-lanefesh.com";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,

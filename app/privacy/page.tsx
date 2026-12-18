@@ -5,6 +5,7 @@ import { content } from "@/content";
 export const metadata: Metadata = {
   title: "מדיניות פרטיות · הקשבה לנפש",
   description: "איך הקשבה לנפש ומיכאל מרום מתייחסים לפרטיות באתר ובקליניקה.",
+  alternates: { canonical: "/privacy/" },
 };
 
 export default function PrivacyPage() {

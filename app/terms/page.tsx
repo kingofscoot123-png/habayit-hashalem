@@ -5,6 +5,7 @@ import { content } from "@/content";
 export const metadata: Metadata = {
   title: "תנאי שימוש · הקשבה לנפש",
   description: "תנאי השימוש באתר הקשבה לנפש של מיכאל מרום.",
+  alternates: { canonical: "/terms/" },
 };
 
 export default function TermsPage() {

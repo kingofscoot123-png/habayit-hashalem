@@ -2,6 +2,7 @@
 
 האתר המעודכן (Next.js):
 
+- Live: https://hakshava-lanefesh.com
 - Vercel: https://habayit-hashalem.vercel.app
 - GitHub Pages: https://kingofscoot123-png.github.io/habayit-hashalem/
 

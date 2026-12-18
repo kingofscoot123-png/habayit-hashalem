@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Providers } from "@/components/Providers";
+import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { SiteBackdrop } from "@/components/SiteBackdrop";
 import { asset } from "@/lib/asset";
+import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
+
+const SITE_URL = getSiteUrl();
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -11,20 +15,61 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://habayit-hashalem.vercel.app"),
-  title: "הקשבה לנפש · מיכאל מרום",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "הקשבה לנפש · מיכאל מרום",
+    template: "%s",
+  },
   description:
-    "טיפול רגשי לילדים, נוער ומבוגרים בראש העין. שקט, ביטחון וכלים לחיים.",
+    "הקשבה לנפש — טיפול רגשי לילדים, נוער ומבוגרים בראש העין. שקט, ביטחון וכלים לחיים.",
+  applicationName: "הקשבה לנפש",
+  keywords: [
+    "הקשבה לנפש",
+    "Hakshava Lanefesh",
+    "hakshava-lanefesh",
+    "טיפול רגשי",
+    "מיכאל מרום",
+    "ראש העין",
+  ],
+  authors: [{ name: "מיכאל מרום" }],
+  creator: "מיכאל מרום",
+  publisher: "הקשבה לנפש",
+  alternates: {
+    canonical: "/",
+    languages: { "he-IL": "/" },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
+    type: "website",
+    locale: "he_IL",
+    url: "/",
+    siteName: "הקשבה לנפש",
     title: "הקשבה לנפש · מיכאל מרום",
-    description: "טיפול רגשי לילדים, נוער ומבוגרים בראש העין.",
-    images: [{ url: "images/treatment-calm.jpg", width: 1600, height: 900 }],
+    description: "טיפול רגשי לילדים, נוער ומבוגרים בראש העין. שקט, ביטחון וכלים לחיים.",
+    images: [
+      {
+        url: "/images/treatment-calm.jpg",
+        width: 1600,
+        height: 900,
+        alt: "הקשבה לנפש · טיפול רגשי",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "הקשבה לנפש · מיכאל מרום",
     description: "טיפול רגשי לילדים, נוער ומבוגרים בראש העין.",
-    images: ["images/treatment-calm.jpg"],
+    images: ["/images/treatment-calm.jpg"],
   },
 };
 
@@ -62,6 +107,7 @@ export default function RootLayout({
         className="studio-body antialiased"
         style={{ fontFamily: '"Assistant", "Helvetica Neue", Arial, sans-serif' }}
       >
+        <SeoJsonLd />
         <SiteBackdrop />
         <div className="relative z-10">
           <Providers>{children}</Providers>
