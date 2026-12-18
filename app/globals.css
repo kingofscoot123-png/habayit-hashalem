@@ -1160,8 +1160,8 @@ a.clinic-address {
 
   .about-portrait {
     justify-content: flex-start;
-    position: sticky;
-    top: 108px;
+    position: static;
+    top: auto;
   }
 }
 
@@ -1313,17 +1313,16 @@ a.clinic-address {
 .pain-stage {
   position: relative;
   width: min(100%, 36rem);
-  min-height: 28rem;
+  min-height: 0;
   height: auto;
 }
 
 .pain-card {
-  position: absolute;
-  inset: 0 auto auto 0;
-  right: 0;
+  position: relative;
+  inset: auto;
   width: 100%;
   height: auto;
-  min-height: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   overflow: visible;
@@ -1397,6 +1396,8 @@ a.clinic-address {
 
 .pain-static .pain-stage {
   min-height: 0;
+  max-height: none;
+  height: auto;
   display: grid;
   gap: 16px;
 }
@@ -3438,7 +3439,7 @@ a.clinic-address {
   .pain-stage {
     width: min(100%, 48rem);
     min-height: 0;
-    max-height: calc(100svh - 11rem);
+    max-height: none;
   }
 
   .pain-card {
@@ -3580,7 +3581,7 @@ a.clinic-address {
   }
 
   .pain-stage {
-    min-height: 26rem;
+    min-height: 0;
   }
 
   .pain-card__media img {
@@ -5428,6 +5429,31 @@ body.studio-body .hs-hero__clinic-line,
   }
 }
 
+.treat-list {
+  position: relative;
+  overflow-x: clip;
+  padding: 3.5rem 1.15rem 4rem;
+}
+
+.treat-stack__blocks {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .pain-static .pain-stage {
+    max-height: none;
+    height: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .treat-list {
+    padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+    padding-block: 3rem 4.5rem;
+  }
+}
+
 .treat-pin-section {
   position: relative;
   overflow-x: clip;
@@ -7213,12 +7239,12 @@ footer {
 }
 
 .pain-card {
-  position: absolute !important;
-  inset: 0 auto auto 0 !important;
-  right: 0 !important;
+  position: relative !important;
+  inset: auto !important;
+  right: auto !important;
   width: 100% !important;
   height: auto !important;
-  min-height: 100% !important;
+  min-height: 0 !important;
   overflow: visible !important;
   isolation: auto;
   background: rgba(255, 255, 255, 0.97) !important;
@@ -11914,7 +11940,8 @@ body.studio-body .impact-bar__num,
   padding-bottom: clamp(2.75rem, 6vw, 4.25rem) !important;
 }
 
-.treat-scroll {
+.treat-scroll,
+.treat-list {
   padding-top: clamp(1.75rem, 4vw, 3rem) !important;
   margin-top: clamp(0.75rem, 2vw, 1.5rem) !important;
   padding-bottom: clamp(2.5rem, 5.5vw, 4rem) !important;

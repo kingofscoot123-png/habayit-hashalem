@@ -5,7 +5,6 @@ import { content } from "@/content";
 
 /**
  * למה לבחור — static card grid (no sticky pin).
- * Pin/scrub stays only on "במה אני מטפל".
  */
 export function Why() {
   const items = content.why.items;
