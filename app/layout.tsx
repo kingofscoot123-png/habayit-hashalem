@@ -12,17 +12,17 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://habayit-hashalem.vercel.app"),
-  title: "הבית השלם · מיכאל מרום",
+  title: "הקשבה לנפש · מיכאל מרום",
   description:
     "טיפול רגשי לילדים, נוער ומבוגרים בראש העין. שקט, ביטחון וכלים לחיים.",
   openGraph: {
-    title: "הבית השלם · מיכאל מרום",
+    title: "הקשבה לנפש · מיכאל מרום",
     description: "טיפול רגשי לילדים, נוער ומבוגרים בראש העין.",
     images: [{ url: "images/treatment-calm.jpg", width: 1600, height: 900 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "הבית השלם · מיכאל מרום",
+    title: "הקשבה לנפש · מיכאל מרום",
     description: "טיפול רגשי לילדים, נוער ומבוגרים בראש העין.",
     images: ["images/treatment-calm.jpg"],
   },

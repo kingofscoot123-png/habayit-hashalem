@@ -3,15 +3,15 @@ import { LegalPage } from "@/components/LegalPage";
 import { content } from "@/content";
 
 export const metadata: Metadata = {
-  title: "תנאי שימוש · הבית השלם",
-  description: "תנאי השימוש באתר הבית השלם של מיכאל מרום.",
+  title: "תנאי שימוש · הקשבה לנפש",
+  description: "תנאי השימוש באתר הקשבה לנפש של מיכאל מרום.",
 };
 
 export default function TermsPage() {
   return (
     <LegalPage title={content.legal.terms} updated="3 באוקטובר 2026">
       <p>
-        השימוש באתר «הבית השלם» מהווה הסכמה לתנאים אלה. האתר מציג מידע על הקליניקה של {content.person}{" "}
+        השימוש באתר «הקשבה לנפש» מהווה הסכמה לתנאים אלה. האתר מציג מידע על הקליניקה של {content.person}{" "}
         בראש העין. הוא אינו תחליף לאבחון, לייעוץ רפואי או לשיחת היכרות.
       </p>
       <h2 className="pt-2 text-xl font-bold text-ink">השירות</h2>

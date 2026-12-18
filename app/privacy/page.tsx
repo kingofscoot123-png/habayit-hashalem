@@ -3,15 +3,15 @@ import { LegalPage } from "@/components/LegalPage";
 import { content } from "@/content";
 
 export const metadata: Metadata = {
-  title: "מדיניות פרטיות · הבית השלם",
-  description: "איך הבית השלם ומיכאל מרום מתייחסים לפרטיות באתר ובקליניקה.",
+  title: "מדיניות פרטיות · הקשבה לנפש",
+  description: "איך הקשבה לנפש ומיכאל מרום מתייחסים לפרטיות באתר ובקליניקה.",
 };
 
 export default function PrivacyPage() {
   return (
     <LegalPage title={content.legal.privacy} updated="3 באוקטובר 2026">
       <p>
-        מדיניות זו חלה על האתר של «הבית השלם» ועל יצירת קשר עם מיכאל מרום, קליניקה לטיפול רגשי
+        מדיניות זו חלה על האתר של «הקשבה לנפש» ועל יצירת קשר עם מיכאל מרום, קליניקה לטיפול רגשי
         לילדים, נוער ומבוגרים בראש העין. היא כתובה בעברית פשוטה, בלי להבטיח דברים שהאתר לא עושה בפועל.
       </p>
       <h2 className="pt-2 text-xl font-bold text-ink">מה נאסף באתר</h2>

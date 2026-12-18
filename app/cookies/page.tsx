@@ -3,8 +3,8 @@ import { LegalPage } from "@/components/LegalPage";
 import { content } from "@/content";
 
 export const metadata: Metadata = {
-  title: "הודעת קוקיז · הבית השלם",
-  description: "אילו קוקיז האתר של הבית השלם משתמש בהם.",
+  title: "הודעת קוקיז · הקשבה לנפש",
+  description: "אילו קוקיז האתר של הקשבה לנפש משתמש בהם.",
 };
 
 export default function CookiesPage() {

@@ -1,7 +1,7 @@
 import { asset } from "@/lib/asset";
 
 export const content = {
-  brand: "הבית השלם",
+  brand: "הקשבה לנפש",
   person: "מיכאל מרום",
   phoneDisplay: "054-353-4973",
   phoneHref: "tel:+972543534973",
@@ -13,8 +13,8 @@ export const content = {
   mapsHref: "https://maps.google.com/?q=%D7%A8%D7%97%D7%95%D7%91%20%D7%A1%D7%9E%D7%93%D7%A8%2013%20%D7%A8%D7%90%D7%A9%20%D7%94%D7%A2%D7%99%D7%9F",
 
   hero: {
-    ghost: "הבית",
-    brand: "הבית השלם",
+    ghost: "הקשבה",
+    brand: "הקשבה לנפש",
     subtitle: "מיכאל מרום · קליניקה לטיפול רגשי לילדים, נוער ומבוגרים",
     treatmentTags: "טיפול רגשי לילדים ונוער | טיפול רגשי למבוגרים",
     /** Blue-reference hierarchy lines (HTML text only — never burned into photos). */
@@ -719,7 +719,7 @@ export const content = {
     ],
   },
 
-  footer: "© 2026 הבית השלם, מיכאל מרום",
+  footer: "© 2026 הקשבה לנפש, מיכאל מרום",
   legal: {
     privacy: "מדיניות פרטיות",
     terms: "תנאי שימוש",
