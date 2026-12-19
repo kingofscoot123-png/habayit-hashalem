@@ -58,10 +58,11 @@ export const metadata: Metadata = {
     description: "טיפול רגשי לילדים, נוער ומבוגרים בראש העין. שקט, ביטחון וכלים לחיים.",
     images: [
       {
-        url: "/images/treatment-calm.jpg",
-        width: 1600,
-        height: 900,
-        alt: "הקשבה לנפש · טיפול רגשי",
+        url: "/images/og-share.jpg",
+        width: 1200,
+        height: 630,
+        alt: "הקשבה לנפש · משפחה של הורים ושני ילדים",
+        type: "image/jpeg",
       },
     ],
   },
@@ -69,7 +70,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "הקשבה לנפש · מיכאל מרום",
     description: "טיפול רגשי לילדים, נוער ומבוגרים בראש העין.",
-    images: ["/images/treatment-calm.jpg"],
+    images: ["/images/og-share.jpg"],
   },
 };
 
