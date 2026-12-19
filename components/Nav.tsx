@@ -79,7 +79,7 @@ export function Nav() {
             href={content.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="ms-auto hidden items-center rounded-full bg-burgundy px-5 py-2.5 text-base font-semibold uppercase tracking-wide text-white transition-colors hover:bg-burgundy-bright md:inline-flex animate-fade-down stagger-3"
+            className="site-nav__cta ms-auto hidden items-center rounded-full px-5 py-2.5 text-base font-extrabold tracking-wide md:inline-flex animate-fade-down stagger-3"
           >
             {content.cta}
           </a>
@@ -130,7 +130,7 @@ export function Nav() {
             href={content.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center rounded-full bg-burgundy px-8 py-3.5 text-lg font-bold tracking-wide text-white"
+            className="site-nav__cta mt-4 inline-flex items-center rounded-full px-8 py-3.5 text-lg font-extrabold tracking-wide"
             onClick={closeMenu}
           >
             {content.cta}
